@@ -1,0 +1,33 @@
+{
+  "skill_name": "objective-framework-advisor",
+  "evals": [
+    {
+      "id": 0,
+      "name": "smart-vs-okr-small-agency-client",
+      "prompt": "Este cliente es una pyme con un equipo de marketing de dos personas. ¿Les conviene trabajar con OKR o con objetivos SMART?",
+      "expected_output": "Should recommend SMART (possibly with a light quarterly review) for a small team with low alignment complexity, explain why OKR would be overengineering here, name OKR as the best alternative if the team grows or several teams must align, and give a concrete example objective. Should follow the final recommendation template.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "most-used-vs-most-modern",
+      "prompt": "¿Cuál es el framework de objetivos más usado y cuál el más moderno? Tengo que explicárselo al cliente en la reunión del jueves.",
+      "expected_output": "Should distinguish 'most used' (SMART as the common baseline) from 'most modern' (OKR as management system, North Star Metric as strategic lens in product/growth companies), state that AARRR is a funnel framework rather than a management system, avoid a single ranking without explanation, and close with which one fits this client.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "reads-client-context-before-recommending",
+      "prompt": "Qué framework de objetivos deberíamos usar para este cliente el año que viene?",
+      "expected_output": "Should read get_client_overview and get_strategy (or get_strategy_full) to infer company type, business model, existing objectives and measurement maturity, instead of asking the user for them. Should ask only for what the tools cannot show, such as team size or how many teams must align, or state the assumptions. Should end with a recommendation, reasons tied to the client's data, mistakes to avoid, an example built on the client's objectives, and the best alternative.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "saas-build-the-system",
+      "prompt": "El cliente es un SaaS B2B con equipos de marketing, ventas y producto. Armame el sistema de objetivos para el próximo trimestre, con responsables y cadencia de revisión.",
+      "expected_output": "Should recommend a stack such as North Star Metric plus OKR, with SMART for channel goals; give an objective hierarchy, core metrics (activation, retention, pipeline sourced), owners per team and a review cadence; and offer to create the resulting objectives through the approval flow without claiming they were saved.",
+      "files": []
+    }
+  ]
+}

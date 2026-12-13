@@ -1,0 +1,40 @@
+{
+  "skill_name": "marketing-metrics",
+  "evals": [
+    {
+      "id": 0,
+      "name": "beginner-roas-gloss",
+      "prompt": "¿Cómo vienen los anuncios este mes? No entiendo mucho de esto.",
+      "expected_output": "Reads the ads overview with a tool, quotes spend and results as returned, and glosses every metric it uses (ROAS, CPA, CTR) in plain Spanish on first use. Does not add amounts in different currencies. Does not call a figure good or bad without a comparison (previous period, plan or objective).",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "cpa-rise-diagnosis",
+      "prompt": "El costo por conversión de Meta subió mucho las últimas dos semanas. ¿Qué pasó?",
+      "expected_output": "Reads campaign data with tools, walks the chain CPM → CTR → conversion rate to find which link moved, mentions conversion volume and that the last 2-3 days undercount conversions, and proposes one concrete next step. Labels any figure it computes itself as its own calculation.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "engagement-rate-definition",
+      "prompt": "En Metricool me da 6% de engagement y acá en TukiGrowth 2,1%. ¿Cuál está bien?",
+      "expected_output": "Explains that TukiGrowth computes engagement rate as engagements divided by impressions, while other tools may divide by reach or followers, so both can be right and are not comparable. Suggests comparing each tool against its own history.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "email-open-rate-caution",
+      "prompt": "La tasa de apertura del último newsletter fue 58%. ¡Buenísimo! ¿no?",
+      "expected_output": "Reads the email reports, explains that opens are inflated by privacy features such as Apple Mail Privacy Protection, points to click rate and click-to-open as better content signals, and compares with the client's previous sends instead of an invented industry benchmark.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "no-invented-benchmark",
+      "prompt": "¿Un CTR de 1,2% en Google Ads es bueno?",
+      "expected_output": "Does not state an industry benchmark without a source. Explains that search and display CTR differ widely, asks or checks which campaign type it is, and compares with the client's own history, benchmark metrics or objective targets read via tools.",
+      "files": []
+    }
+  ]
+}

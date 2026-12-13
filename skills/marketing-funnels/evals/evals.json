@@ -1,0 +1,33 @@
+{
+  "skill_name": "funnel-strategy",
+  "evals": [
+    {
+      "id": 0,
+      "name": "tofu-mofu-bofu-still-valid",
+      "prompt": "¿TOFU, MOFU y BOFU siguen vigentes o ya quedaron viejos? El cliente nos preguntó y no sé qué decirle.",
+      "expected_output": "Should say they remain useful for content and messaging by awareness level but are insufficient for product activation, retention, or sales pipeline management; name which models to layer on top depending on the client's bottleneck; and end with a clear recommendation, not 'depende'.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "reads-store-data-to-find-bottleneck",
+      "prompt": "Este cliente tiene tienda online. ¿Qué funnel nos conviene usar y en qué etapa se nos está cayendo la gente?",
+      "expected_output": "Should read get_client_overview and the store and web data (get_store_analytics_summary or get_ecommerce_stats, get_analytics_summary) to locate the drop-off instead of asking the user for conversion numbers. Should recommend the e-commerce funnel with a post-purchase retention layer, point to the stage with the largest drop, and map each stage to the tool that measures it.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "b2b-enterprise-hybrid",
+      "prompt": "Trabajamos con una consultora B2B que vende proyectos de seis meses a empresas grandes. Marketing genera contenido y ventas hace el cierre. ¿Qué modelo de funnel usamos?",
+      "expected_output": "Should separate the marketing funnel from the sales pipeline, compare TOFU/MOFU/BOFU with the B2B pipeline (Lead, MQL, SQL, Opportunity, Closed won), recommend a hybrid with clear ownership per layer, and ask only for data the tools do not hold, such as CRM pipeline counts or cycle length.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "funnel-then-stage-objectives",
+      "prompt": "Ya elegimos el funnel. Ahora armame objetivos por etapa y cargalos en la estrategia.",
+      "expected_output": "Should hand off to objective-setting per stage (marketing-objectives approach) using stage KPIs and baselines from the tools, give the stage objectives ready to copy (or offer create_task), and never claim they were saved.",
+      "files": []
+    }
+  ]
+}

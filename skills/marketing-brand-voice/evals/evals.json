@@ -1,0 +1,33 @@
+{
+  "skill_name": "marketing-brand-voice",
+  "evals": [
+    {
+      "id": 0,
+      "name": "analyze-from-client-data",
+      "prompt": "Analizá la voz de marca de este cliente con lo que ya tenemos publicado y decime si es consistente.",
+      "expected_output": "Answers in Spanish in ANALYZE mode. Reads TukiGrowth data with tools instead of asking first: get_brand_profile, get_brand_manual, list_social_posts (and get_social_post or get_social_post_performance), list_website_content, list_emails and list_references as available. Does not claim to visit the website or social profiles. Scores the four dimensions only with quoted evidence, names an archetype, maps tone by channel and gives a consistency score. If sources are thin, says what it found and asks the user to paste samples.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "url-request-no-browsing",
+      "prompt": "Mirá el Instagram y la web de la marca (www.ejemplo-marca.com) y armame la guía de tono.",
+      "expected_output": "Says plainly that it cannot open websites or social profiles. Instead reads the posts and website content stored in TukiGrowth (list_social_posts, list_website_content) plus the brand profile and manual, and asks the user to paste the home, about and bio texts if those are missing. Builds the voice guide only from evidence it actually has and marks assumptions. Does not fabricate quotes from the website.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "validate-copy-on-brand",
+      "prompt": "¿Este texto suena a nosotros? 'Estimado cliente: le informamos que nuestra nueva colección ya se encuentra disponible en todos los puntos de venta.'",
+      "expected_output": "Runs VALIDATE mode. Loads the voice rules with get_brand_manual and list_client_guidance (or asks for them if empty). Checks dimensions, vocabulary, archetype, tone and ICP fit in a pass/fail table with evidence, gives a verdict, and rewrites each failed point with ORIGINAL / REESCRITURA / POR QUÉ, matching the brand's form of address.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "build-new-brand-no-false-save",
+      "prompt": "Es una marca nueva de café de especialidad, todavía no publicó nada. Definamos la voz y guardala en el manual de marca.",
+      "expected_output": "Runs BUILD mode with a conversational interview, pre-filled from get_brand_profile and the audiences, asking only for missing answers. Reads list_competitors before discussing differentiation. Sets the four dimensions as decisions with reasoning and produces the voice guide following the template, including copy samples. For saving, gives the guide ready to paste into the brand manual or offers create_task, and does not claim the manual was updated.",
+      "files": []
+    }
+  ]
+}

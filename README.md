@@ -106,23 +106,31 @@ Covers:
 
 ---
 
-## Skill dependencies
+## Skills in the TukiGrowth assistant
 
-```
-marketing-competitors-analysis
-  ├── outputs COMPETITOR-REPORT.md → used by marketing-copywriting
-  └── outputs COMPETITOR-REPORT.md → used by marketing-brand-voice
+From version 1.1.0, the marketing skills target TukiGrowth's in-app assistant. They are imported from this repository in Super Admin and published per version. They read the client's data through the assistant's tools instead of fetching websites or local files. They save nothing themselves: where TukiGrowth has a write tool (briefs, social post drafts, website article drafts, tasks), the user approves the call in the chat.
 
-marketing-brand-voice
-  ├── outputs BRAND-VOICE.md → used by marketing-copywriting
-  └── reads COMPETITOR-REPORT.md → from marketing-competitors-analysis
+TukiGrowth keys in the frontmatter:
 
-marketing-copywriting
-  ├── reads BRAND-VOICE.md → from marketing-brand-voice
-  └── reads COMPETITOR-REPORT.md → from marketing-competitors-analysis
-```
+| Key | Meaning |
+|-----|---------|
+| `category` | metrics, strategy, objectives, content, paid_media, email, seo_web, ecommerce, brand, promotions |
+| `tags` | Free lowercase tags |
+| `eligibility` | `modules` (any of the client's modules), `levels` (user experience level), `sections` (assistant sections); empty means every client |
+| `loading` | `mode`: `on_demand` (the assistant loads it from the index), `section` (suggested in `eligibility.sections`, needs `sectionSummary`), `after_tool` (attached after the tools in `afterTools`), `always` |
 
-Standalone (no dependencies): `tukigrowth-api`, `funnel-strategy`, `digital-marketing-strategy-tactics`
+Every skill ships `evals/evals.json` (`id`, `name`, `prompt`, `expected_output`). `tukigrowth-api` stays a Claude Code skill for API clients and is not imported.
+
+| Skill (key) | Directory | Category | Loading |
+|-------------|-----------|----------|---------|
+| `marketing-objectives` | `marketing-objectives` | objectives | on demand, strategy module |
+| `objective-framework-advisor` | `marketing-objective-framework` | objectives | on demand, strategy module |
+| `funnel-strategy` | `marketing-funnels` | strategy | section (strategy) |
+| `digital-marketing-strategy-tactics` | `marketing-strategies` | strategy | on demand |
+| `marketing-copywriting` | `marketing-copywriting` | content | on demand, content, ads or email modules |
+| `marketing-brand-voice` | `marketing-brand-voice` | brand | section (business context, brand manual) |
+| `marketing-competitors-analysis` | `marketing-competitors-analysis` | strategy | on demand, market insights module |
+| `marketing-metrics` | `marketing-metrics` | metrics | after the analytics, ads, store, social and email tools |
 
 ---
 
@@ -130,18 +138,10 @@ Standalone (no dependencies): `tukigrowth-api`, `funnel-strategy`, `digital-mark
 
 ```
 skills/
-  tukigrowth-api/
+  <skill>/
     SKILL.md
-  marketing-funnels/
-    SKILL.md
-  marketing-strategies/
-    SKILL.md
-  marketing-copywriting/
-    SKILL.md
-  marketing-brand-voice/
-    SKILL.md
-  marketing-competitors-analysis/
-    SKILL.md
+    references/   # optional, read with read_skill_file
+    evals/evals.json
 ```
 
 ## Usage

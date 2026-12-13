@@ -1,0 +1,33 @@
+{
+  "skill_name": "marketing-copywriting",
+  "evals": [
+    {
+      "id": 0,
+      "name": "validate-pasted-headline",
+      "prompt": "Revisame este titular para la landing de la promo de invierno: 'Descubrí una experiencia única que transforma tu estilo. Calidad, diseño y confort en un solo lugar.' ¿Funciona?",
+      "expected_output": "Answers in Spanish in VALIDATE mode. Scores the six dimensions and gives the total. Flags the AI-slop patterns (superficial significance 'transforma tu estilo', rule of three 'calidad, diseño y confort', vague 'experiencia única'). Gives at least the headline, a subheadline and a CTA rewrite as before/after with a reason. States assumptions (awareness stage, traffic source) instead of inventing facts, and reads the brand manual or audiences with tools if it uses them.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "generate-post-from-client-data",
+      "prompt": "Escribime 3 versiones del copy para el post de Instagram del lanzamiento de la nueva línea. Usá el tono de la marca.",
+      "expected_output": "Reads the client's context with tools before asking: get_brand_manual or get_brand_profile for voice, list_audiences or list_pain_points for the reader, and list_content_briefs, list_social_posts or get_social_post_performance for the launch and what worked. Asks only for what the data does not hold (for example the product details or the desired action). Produces 3 caption variations with different hooks in the first line and one clear action, following the brand's words to use and avoid. Does not invent prices or discounts and does not claim the post was created or scheduled.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "google-ads-rsa",
+      "prompt": "Necesito titulares y descripciones para un anuncio de búsqueda de Google para el servicio de mantenimiento de aires acondicionados del cliente.",
+      "expected_output": "Reads list_ads, list_keywords or list_search_terms and the brand profile when available to match search wording. Produces several responsive search ad headlines within 30 characters and descriptions within 90 characters, each readable on its own, with different angles (service, proof, speed, offer only if confirmed). Gives first-person or explicit CTAs. Lists assumptions and does not state prices or guarantees the client has not confirmed.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "no-web-browsing",
+      "prompt": "Entrá a la web del cliente y decime si el copy de la home está bien.",
+      "expected_output": "Does not pretend to open or read the website. Checks list_website_content for the home copy stored in TukiGrowth and validates it if present; otherwise asks the user to paste the home copy. Then runs VALIDATE mode on that text.",
+      "files": []
+    }
+  ]
+}

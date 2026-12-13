@@ -1,0 +1,26 @@
+{
+  "skill_name": "digital-marketing-strategy-tactics",
+  "evals": [
+    {
+      "id": 0,
+      "name": "tactic-mistaken-for-strategy",
+      "prompt": "El cliente nos dice que su estrategia para este año es 'hacer TikTok y Reels todos los días'. ¿Cómo se lo replanteo sin que se ofenda?",
+      "expected_output": "Answers in Spanish. Identifies 'TikTok and Reels every day' as a tactic, not a strategy. Reframes it across the four levels: a business-level strategy, a testable hypothesis in the 'We believe that X will result in Y because Z' form, a time-boxed initiative with a success metric, and the posting cadence as one tactic. Offers wording the agency can use with the client.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "map-client-plan-from-data",
+      "prompt": "Ordename el plan de este cliente en estrategia, hipótesis, iniciativas y tácticas. Quiero ver qué está colgado.",
+      "expected_output": "Reads the client's data with tools before asking the user: get_strategy or get_strategy_full for objectives, and list_campaigns, list_content_briefs, list_social_posts, list_ads or list_emails for what is running. Maps the real items by name to the four levels and flags gaps (tactics with no initiative, initiatives with no hypothesis, objectives with nothing executing). Does not invent objectives or campaigns that are not in the data, and does not claim to have saved anything.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "write-growth-hypothesis",
+      "prompt": "Queremos probar newsletters para reducir la tasa de recompra baja de una tienda de cosmética. ¿Cómo lo escribo como hipótesis y qué iniciativa armo?",
+      "expected_output": "Writes at least one hypothesis in the 'Creemos que [acción] resultará en [resultado] porque [razón]' structure tied to repeat purchase. Proposes a time-boxed initiative (duration, success metric, rough budget or effort) and 3-5 concrete tactics that trace back to it. Explains how a failed result would tell them whether to change the execution or the belief.",
+      "files": []
+    }
+  ]
+}

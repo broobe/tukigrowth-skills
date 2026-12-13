@@ -1,14 +1,27 @@
 ---
 name: digital-marketing-strategy-tactics
-version: 1.0.0
+version: 1.1.0
 description: >
-  Explains the difference between strategy, hypothesis, initiative, and tactic
-  in digital marketing planning. Triggers when the user asks "what's the
-  difference between strategy and tactics", "how to structure a marketing plan",
-  "what is a growth hypothesis", "content strategy", "social media tactics",
-  "marketing plan", or any request involving marketing planning, objective
-  setting, or organizing digital marketing efforts.
+  Explains and applies the difference between strategy, hypothesis,
+  initiative and tactic in digital marketing planning, and sorts a client's
+  plan into those levels. Use when the user asks "¿cuál es la diferencia entre
+  estrategia y táctica?", "¿cómo estructuro el plan de marketing?", "¿qué es
+  una hipótesis de crecimiento?", "nuestra estrategia es hacer TikTok, ¿está
+  bien?", "ordená este plan", or any request about marketing planning,
+  connecting objectives to actions, or organizing digital marketing efforts.
+category: strategy
+tags:
+  - strategy
+  - tactics
+  - hypothesis
+  - initiatives
+  - marketing-plan
+  - planning
+  - growth
+loading:
+  mode: on_demand
 ---
+
 
 # Strategy, Hypothesis, Initiative & Tactic in Digital Marketing
 
@@ -98,14 +111,17 @@ and tests that move the metrics.
 ---
 
 ## How the Four Levels Connect
+
+```
 Strategy
 └─► Hypothesis: "We believe authentic content builds trust with our ICP"
-└─► Initiative: "Community-Led Acquisition — Q2"
-└─► Tactics:
-- Instagram Reels (manufacturing BTS)
-- Micro-influencer seeding
-- UGC contest
-- Retargeting with social proof
+    └─► Initiative: "Community-Led Acquisition — Q2"
+        └─► Tactics:
+            - Instagram Reels (manufacturing BTS)
+            - Micro-influencer seeding
+            - UGC contest
+            - Retargeting with social proof
+```
 
 Each tactic should trace back to an initiative. Each initiative should test
 a hypothesis. Each hypothesis should serve the strategy. If a tactic can't
@@ -140,6 +156,32 @@ is one of the tactics."
    form hypotheses before jumping to execution.
 4. Use examples from their specific industry or business context to anchor
    the concepts.
+
+---
+
+## Working With the Client's Plan in TukiGrowth
+
+When the question is about the current client (not a general concept), read
+what the platform already holds before asking the user:
+
+- `get_strategy` or `get_strategy_full` — objectives, KPIs and strategic
+  context. This is usually the **strategy** level.
+- `list_audiences` and `list_pain_points` — who the strategy targets and why.
+- `list_campaigns`, `list_content_briefs`, `list_social_posts`, `list_ads`,
+  `list_emails` — what is running or planned. These are usually
+  **initiatives** (campaigns) and **tactics** (posts, ads, emails).
+
+Then map each item to a level and point out the breaks: tactics with no
+initiative above them, initiatives with no stated hypothesis, objectives
+with nothing executing against them. Name the items by their real titles.
+If a level is empty in the data, say so and help the user draft it; do not
+invent objectives or campaigns.
+
+Proposals (a new objective, a campaign, a brief) are suggestions in the
+chat. Saving any of them goes through a tool the user approves; never say
+something was created or saved unless that tool call succeeded.
+
+Answer in the user's language (Spanish, English or Portuguese).
 
 ---
 

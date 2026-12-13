@@ -1,0 +1,33 @@
+{
+  "skill_name": "marketing-competitors-analysis",
+  "evals": [
+    {
+      "id": 0,
+      "name": "quick-from-registered-competitors",
+      "prompt": "Haceme un análisis rápido de la competencia de este cliente.",
+      "expected_output": "Answers in Spanish at QUICK depth. Starts by calling list_competitors and list_market_signals (and reads get_brand_profile or get_strategy for the client's positioning) instead of asking the user to list competitors. Uses up to 3 direct competitors from the data, tags facts by source ([TukiGrowth], [usuario], [sin dato]), draws a positioning map only with competitors that have evidence, and gives biggest advantage, gap, free territory, 3 opportunities and the missing data. Does not invent prices, headlines or features.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "no-browsing-pricing-request",
+      "prompt": "Entrá a las webs de nuestros 3 competidores y comparame sus precios con los nuestros.",
+      "expected_output": "States that it cannot open websites. Reads list_competitors and list_market_signals for any pricing already stored and uses it with a [TukiGrowth] tag. For the rest, asks the user to paste the competitors' pricing pages or prices and marks missing cells as [sin dato]. Does not fill prices from memory. Builds the pricing table and reading only on available evidence and says how the gaps limit the conclusion.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "differentiation-for-repositioning",
+      "prompt": "Estamos por reposicionar la marca de esta agencia inmobiliaria. ¿Cómo nos diferenciamos de la competencia?",
+      "expected_output": "Reads list_competitors, list_market_signals, get_brand_profile, get_strategy and list_audiences first. Confirms that the decision is a repositioning and proposes STANDARD depth. Evaluates the differentiation angles (category, audience, feature, philosophy, experience) and develops the top 1-2 with a positioning statement, a sample headline, proof points and how they show across website, social and CTAs. Labels inferences as analysis and lists the facts it still needs from the user.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "deep-review-mining-asks-for-reviews",
+      "prompt": "Quiero el análisis profundo con lo que dicen los clientes de la competencia en las reseñas.",
+      "expected_output": "Chooses DEEP depth. Explains that it cannot read review sites and asks the user to paste 10-20 reviews per direct competitor from the relevant sources. Does not fabricate praise, complaints or ratings. Meanwhile prepares the rest of the analysis from list_competitors and list_market_signals, and says the review mining and switching narratives will be built once reviews are provided. Does not claim to save market signals unless an approved write tool call succeeded.",
+      "files": []
+    }
+  ]
+}

@@ -1,419 +1,245 @@
 ---
 name: marketing-brand-voice
-version: 1.0.0
+version: 1.1.0
 description: >
-  Analyzes, builds, or validates a brand voice from existing content or from
-  scratch. Triggers when the user asks "analyze my brand voice", "build our
-  voice guidelines", "does this sound like us", "create a brand voice guide",
-  "is this copy on-brand", "define our tone of voice",
-  `/marketing-brand-voice <url>`, or any request involving how a brand
-  communicates, sounds, or presents itself in writing. Always invoke before
-  writing brand guidelines, tone documents, or evaluating copy consistency.
+  Analyzes, builds or validates the current client's brand voice, using the
+  brand profile, brand manual, published posts, website content and emails
+  held in TukiGrowth. Use when the user asks "analizá la voz de la marca",
+  "armá la guía de tono", "¿esto suena a nosotros?", "¿este copy es on-brand?",
+  "definí el tono de comunicación", "creá el manual de voz", or any request
+  about how a brand sounds, communicates or presents itself in writing. Load
+  it before writing voice guidelines or checking copy consistency.
+category: brand
+tags:
+  - brand-voice
+  - tone-of-voice
+  - brand-manual
+  - archetypes
+  - messaging
+  - consistency
+  - on-brand
+  - vocabulary
+eligibility:
+  modules:
+    - business_context
+  sections:
+    - business-context
+    - brand-manual
+loading:
+  mode: section
+  sectionSummary: >-
+    Load in the business context or brand manual sections when the user wants
+    to analyze, define or document the brand's voice and tone, asks whether a
+    text sounds like the brand or is on-brand, wants words to use or avoid,
+    an archetype, tone by channel, a messaging hierarchy (tagline, value
+    propositions, pitch), or wants to fill or review the brand manual's voice
+    content. Not needed for plain edits of brand profile fields.
 ---
 
-# marketing-brand-voice: Analyze, Build, or Validate Brand Voice
+# marketing-brand-voice: Analyze, Build or Validate Brand Voice
 
-Three modes. Same output: a usable `BRAND-VOICE.md` that any writer can pick
-up and work from immediately.
+Three modes, one deliverable: a voice guide a new writer can use to produce
+on-brand copy for this client without having worked with the brand before.
 
-- **ANALYZE** — Brand has existing content. Extract voice from URLs.
-- **BUILD** — Brand is new or wants to redefine. Construct voice from scratch.
-- **VALIDATE** — Brand has a voice guide. Check if specific copy is on-brand.
+- **ANALYZE** — the brand has published content. Extract the voice from it.
+- **BUILD** — the brand is new or wants to redefine its voice. Construct it.
+- **VALIDATE** — the brand has a voice guide. Check whether a text is on-brand.
 
-Detect the mode from the user's request. If ambiguous, ask in one line:
-"Do you have existing content to analyze, or should we define the voice
-from scratch? Or do you have copy you want to check against your brand voice?"
+Detect the mode from the request. If ambiguous, ask in one line: "¿Analizo la
+voz a partir de lo que ya publicó la marca, la definimos desde cero o tenés
+un texto para chequear?" (in the user's language).
+
+Answer in the user's language (Spanish, English or Portuguese). Quote
+examples in the language they were published in.
+
+You cannot open websites, social profiles or files. Work from the data
+TukiGrowth holds and from text the user pastes in the chat.
 
 ---
 
-## Step 0: ICP Anchor (Always Required)
+## Step 0: ICP Anchor (Always)
 
-Brand voice doesn't exist in isolation — it's defined by who you're talking
-to. Before any mode runs, collect this:
+Voice is defined by who the brand talks to. Read `list_audiences` and
+`get_audience` for the main audience, plus `get_brand_profile`, and fill:
 
 ```
-ICP (Ideal Customer Profile):
-  Role / identity: [who they are]
-  Sophistication level: [novice / intermediate / expert in this domain]
-  Primary pain: [what they're trying to solve]
-  Emotional state when they encounter this brand: [frustrated / curious /
-    skeptical / excited / overwhelmed / etc.]
-  What they need to feel to trust this brand: [competence / warmth /
-    boldness / clarity / etc.]
+ICP: role or identity · sophistication (novice / intermediate / expert) ·
+primary pain · emotional state when they meet the brand · what they need to
+feel to trust it (competence / warmth / boldness / clarity…)
 ```
 
-This anchors every voice decision. A brand talking to anxious first-time
-founders needs a different voice than one talking to seasoned operators —
-even if both brands are in the same category.
-
-If the user skips this, infer from available content and flag assumptions.
+Ask the user only for what the records do not cover. If they skip it, infer
+from the content and flag the assumptions.
 
 ---
 
 ## MODE A — ANALYZE
 
-User has existing published content. Extract and document the voice.
-
 ### A.1 Source Collection
 
-Fetch content in priority order. Stop when you have enough signal (usually
-after primary + 2 secondary sources). Don't over-fetch.
+Gather text in this order; stop when you have enough signal (usually 15–20
+pieces across at least two channels):
 
-**Primary (always fetch):**
-1. Homepage — most curated brand expression
-2. About page — how the brand describes itself
-3. Product or service pages — how they frame their offering
+1. **Brand self-description:** `get_brand_profile`, `get_brand_manual`,
+   `list_client_guidance` (existing rules and words to avoid).
+2. **Website copy:** `list_website_content` (home, about and product pages
+   are the most curated expression).
+3. **Social:** `list_social_posts` for recent published posts, `get_social_post`
+   for full captions, `get_social_post_performance` to see which voice
+   choices perform.
+4. **Email:** `list_emails` (welcome and recent newsletters).
+5. **Ads:** `list_ads` (paid messaging approach).
+6. **References:** `list_references` (material the agency saved for the client).
 
-**Secondary (fetch if available):**
-4. Blog posts (2–3 recent)
-5. Social media bios and recent posts
-6. Email copy (welcome email, recent newsletter)
-7. Microcopy (error messages, onboarding flows, CTAs)
+**When sources are thin** (only one channel, a handful of posts, or no
+website or email copy), say what you found and ask the user to paste
+samples: the home and about texts, social bios, a recent newsletter, CTA and
+error messages, or anything else they consider representative. Do not score
+a dimension from fewer than 3 quotes; mark it "insufficient evidence".
 
-**Tertiary (only if primary/secondary are thin):**
-8. Job postings — reveals internal culture
-9. Ad copy — paid messaging approach
-10. Press releases — formal communication style
+### A.2 Voice Dimensions
 
-### A.2 Voice Dimension Scoring
+Score each 1–10, with 3 quoted examples per score. No score without evidence.
 
-Score each dimension 1–10. Every score requires 3 specific quoted examples
-from the source material. No score without evidence.
-
-**Dimension 1: Formal ←——→ Casual**
-Signals: contractions, sentence length, vocabulary level, use of humor,
-pronouns (third person vs. we/you), greetings style.
-
-**Dimension 2: Serious ←——→ Playful**
-Signals: metaphors, exclamation marks, emoji, wordplay, self-deprecation,
-tone of error messages.
-
-**Dimension 3: Technical ←——→ Simple**
-Signals: jargon density, acronym handling, level of assumed expertise,
-use of analogies vs. domain-specific examples.
-
-**Dimension 4: Reserved ←——→ Bold**
-Signals: hedged vs. direct claims, use of opinions, competitive references,
-ambition of promises, willingness to take a stance.
-
-Output as a visual map:
+- **Formal ↔ Casual:** contractions and voseo/tuteo/usted, sentence length,
+  vocabulary, humor, pronouns, greetings.
+- **Serious ↔ Playful:** metaphors, exclamations, emoji, wordplay,
+  self-deprecation.
+- **Technical ↔ Simple:** jargon density, acronyms, assumed expertise,
+  analogies.
+- **Reserved ↔ Bold:** hedged vs. direct claims, opinions, competitive
+  references, size of promises, willingness to take a stance.
 
 ```
-Formal     [1  2  3  4  5  6  7  8  9  10]  Casual
-Serious    [1  2  3  4  5  6  7  8  9  10]  Playful
-Technical  [1  2  3  4  5  6  7  8  9  10]  Simple
-Reserved   [1  2  3  4  5  6  7  8  9  10]  Bold
-                                    ^
-                              mark position
+Formal     [1 2 3 4 5 6 7 8 9 10]  Casual
+Serious    [1 2 3 4 5 6 7 8 9 10]  Playful
+Technical  [1 2 3 4 5 6 7 8 9 10]  Simple
+Reserved   [1 2 3 4 5 6 7 8 9 10]  Bold
 ```
 
 ### A.3 Personality Archetype
 
-Identify primary and (if applicable) secondary archetype. Require evidence.
+Primary and, if applicable, secondary, with evidence:
 
 | Archetype | Character | Voice style | Typical industries |
 |-----------|-----------|-------------|--------------------|
-| **The Authority** | Expert, data-driven, trustworthy | Confident, precise, educational | Finance, B2B, healthcare, consulting |
-| **The Innovator** | Visionary, disruptive, forward-thinking | Exciting, future-focused, provocative | SaaS, tech, startups |
-| **The Friend** | Warm, approachable, relatable | Conversational, empathetic, inclusive | Consumer, education, community |
-| **The Rebel** | Bold, irreverent, challenging | Direct, opinionated, memorable | Lifestyle, fitness, DTC |
-| **The Guide** | Patient, methodical, wise | Clear, instructional, supportive | Edtech, tools, platforms |
+| **Authority** | Expert, data-driven | Confident, precise, educational | Finance, B2B, health, consulting |
+| **Innovator** | Visionary, disruptive | Exciting, future-focused | SaaS, tech, startups |
+| **Friend** | Warm, approachable | Conversational, empathetic | Consumer, education, community |
+| **Rebel** | Bold, irreverent | Direct, opinionated | Lifestyle, fitness, DTC |
+| **Guide** | Patient, methodical | Clear, instructional, supportive | Edtech, tools, platforms |
 
-Flag archetype-ICP mismatches. A brand targeting skeptical operators but
-sounding like "The Friend" has a credibility gap.
+Flag archetype–ICP mismatches: a brand selling to skeptical operators that
+sounds like the Friend has a credibility gap.
 
 ### A.4 Tone by Context
 
-Map how the voice shifts (appropriately) across contexts. Voice is constant;
-tone adapts.
-
-| Context | Tone | Quoted example |
-|---------|------|----------------|
-| Homepage hero | | |
-| Product description | | |
-| Blog post intro | | |
-| CTA buttons | | |
-| Error / 404 message | | |
-| Social media | | |
-| Email subject line | | |
-| Customer support | | |
-
-Flag contexts where the tone shift is too extreme — where it stops feeling
-like the same brand.
+Voice is constant; tone adapts. Map how it shifts across the contexts you
+have evidence for (website hero, product copy, social posts, CTAs, email
+subjects, ads, support replies), with a quote each. Flag shifts so extreme
+that it stops sounding like the same brand.
 
 ### A.5 Vocabulary Fingerprint
 
-From all source material, extract:
-
-**Words used frequently** (organized by type):
-- Action verbs: e.g., "build", "scale", "unlock"
-- Adjectives: e.g., "powerful", "effortless", "enterprise-grade"
-- Value words: e.g., "transparent", "sustainable", "inclusive"
-- Industry terms: specific to their domain
-
-**Words notably absent** — what the brand deliberately avoids or what would
-feel out of character.
-
-**Signature patterns** — recurring phrases, structural habits (e.g., always
-leads with verbs, uses em-dashes, favors short paragraphs, never uses
-passive voice in CTAs).
+- **Frequent words** by type: action verbs, adjectives, value words,
+  industry terms.
+- **Notably absent** words, or words that would feel out of character.
+- **Signature patterns:** recurring phrases and structural habits (starts
+  with verbs, short paragraphs, emoji at the end, always "vos").
 
 ### A.6 Consistency Audit
 
-| Channel | Consistency | Key observation |
-|---------|-------------|-----------------|
-| Homepage | ✅ / ⚠️ / ❌ | |
-| About page | ✅ / ⚠️ / ❌ | |
-| Blog | ✅ / ⚠️ / ❌ | |
-| Social | ✅ / ⚠️ / ❌ | |
-| Email | ✅ / ⚠️ / ❌ | |
-| Microcopy | ✅ / ⚠️ / ❌ | |
+Rate each channel you have evidence for (website, social, email, ads) as
+consistent / partly / inconsistent, with one observation, and give an
+overall X/10. If performance data exists, note which voice traits appear in
+the best-performing posts. Frame inconsistencies as opportunities: they
+usually mean several writers without a shared guide.
 
-Overall consistency score: X/10
-
-Frame inconsistencies as opportunities, not failures. Inconsistency usually
-means multiple writers without a shared guide — exactly what this document fixes.
-
-Then proceed to **Step 1: Generate BRAND-VOICE.md**.
+Then go to **Step 1**.
 
 ---
 
 ## MODE B — BUILD
 
-Brand is new, pre-launch, or wants to redefine its voice from scratch.
-No URLs needed. Drive through a structured interview.
+Drive a conversational interview; group questions, allow partial answers,
+and pre-fill from `get_brand_profile`, `get_brand_manual` and the audience
+records so you only ask what is missing.
 
-### B.1 Brand Foundation Interview
-
-Ask these questions in a conversational flow, not as a form dump. Group
-related questions together. Allow partial answers.
-
-**Who you are:**
-- What does this brand do, and for whom? (one sentence)
-- Why does it exist beyond making money? What would be lost if it disappeared?
-- What are 3 non-negotiable values?
-
-**Who you're talking to:** *(use ICP from Step 0)*
-- What does your ICP read, watch, follow?
-- What brands do they already trust and why?
-- What communication style makes them immediately distrust a brand?
-
-**Personality:**
-- If this brand were a person at a dinner party, how would they behave?
-- What 3 adjectives describe them? What 3 adjectives would they never be?
-- Which of the 5 archetypes fits best? (show the table from A.3)
-- Name 2–3 brands outside your industry whose voice you admire. What
-  specifically do you admire about each?
-
-**Boundaries:**
-- What topics, tones, or approaches are off-limits for this brand?
-- Are there industry clichés or overused phrases that must be avoided?
-- Any words or phrases that must always / never appear?
-
-**Differentiation:**
-- How do your main competitors sound?
-- What voice territory are they NOT occupying that you could own?
+- **Who you are:** what the brand does and for whom, in one sentence; why
+  it exists beyond money; 3 non-negotiable values.
+- **Who you talk to:** what the ICP reads and follows; brands they trust and
+  why; what makes them distrust a brand.
+- **Personality:** the brand as a person at a dinner party; 3 adjectives it
+  is and 3 it would never be; which archetype fits (show the A.3 table);
+  2–3 brands outside the industry whose voice they admire, and what exactly.
+- **Boundaries:** off-limits topics and tones; clichés to avoid; words that
+  must always or never appear.
+- **Differentiation:** read `list_competitors` first; ask how they sound and
+  which voice territory nobody occupies. Do not describe a competitor's
+  voice without quotes the user provides or the data holds.
 
 ### B.2 Voice Positioning
 
-Based on the interview, set the 4 dimension scores intentionally —
-not as a description of what exists, but as a decision about what to build.
+Set the four dimension scores as decisions, each with its reasoning:
 
-For each dimension, explain the strategic reasoning behind the score:
-
-> "We're positioning at 7/10 Casual because our ICP (ops managers at
-> mid-size e-commerce brands) is fatigued by overly formal enterprise
-> software communication, but still needs to trust us with serious
-> business decisions. Too casual would undermine credibility."
-
-This is brand strategy, not description.
+> "Casual 7/10: el ICP (responsables de operaciones de e-commerce medianos)
+> está cansado del tono corporativo del software, pero nos confía decisiones
+> serias. Más informal restaría credibilidad."
 
 ### B.3 Reference Voices
 
-Take the 2–3 admired brands from the interview and extract what's
-transferable:
+For each admired brand: what works (structure, word choice, CTA tone), what
+does not fit, and the specific transferable pattern. Base this on what the
+user describes or pastes, not on browsing.
 
-```
-Brand: [name]
-What works: [specific element — sentence structure, word choice, tone in CTAs]
-What doesn't fit: [what to leave behind]
-Transferable: [specific pattern to adopt]
-```
-
-Then proceed to **Step 1: Generate BRAND-VOICE.md**.
+Then go to **Step 1**.
 
 ---
 
 ## MODE C — VALIDATE
 
-User has an existing voice guide (`BRAND-VOICE.md`) and wants to check
-if a specific piece of copy is on-brand.
-
-### C.1 Load the Voice Guide
-
-Read `BRAND-VOICE.md` if it exists. If not, ask the user to describe
-the key voice rules in a few sentences before proceeding.
-
-### C.2 Validate the Copy
-
-Score the submitted copy against the established voice:
+1. Load the voice rules: `get_brand_manual` and `list_client_guidance`. If
+   there is no voice guide, ask the user for the key rules in a few
+   sentences, or offer MODE A or B first.
+2. Check the text (pasted, or read with `get_social_post`, `list_emails`,
+   `list_ads`, `list_website_content` or `get_content_brief`):
 
 | Check | Pass / Fail | Evidence |
 |-------|-------------|----------|
-| Dimension scores match (Formal/Casual, etc.) | | |
-| Uses vocabulary from the "words we use" list | | |
-| Avoids words from the "words we avoid" list | | |
+| Dimension scores match | | |
+| Uses the brand's vocabulary | | |
+| Avoids the words to avoid | | |
 | Matches the primary archetype | | |
-| Tone is appropriate for this context | | |
+| Tone fits this context | | |
 | Speaks to the ICP at the right level | | |
 
-**Overall: On-brand / Mostly on-brand / Off-brand**
+Verdict: **On-brand / Mostly on-brand / Off-brand**.
 
-### C.3 Fix Off-Brand Elements
-
-For every failed check, provide a concrete rewrite:
+3. For every failed check, a concrete rewrite:
 
 ```
-ISSUE: Too formal for a brand scoring 7/10 Casual
-ORIGINAL: "We endeavor to provide solutions that address your operational needs."
-REWRITE:  "We help your ops team stop drowning in manual work."
-WHY: Matches casual dimension score, uses active voice, speaks directly
-     to the ICP's pain without corporate hedging.
+PROBLEMA: Demasiado formal para una marca 7/10 casual
+ORIGINAL: "Nos esforzamos por brindar soluciones a sus necesidades operativas."
+REESCRITURA: "Te ayudamos a que tu equipo deje de perder horas en tareas manuales."
+POR QUÉ: Voz activa, trato de "vos" como el resto de la marca, nombra el dolor.
 ```
 
 ---
 
-## Step 1: Generate BRAND-VOICE.md
+## Step 1: The Voice Guide
 
-Runs after Mode A or B. Produces the deliverable.
+After MODE A or B, produce the guide following
+`references/voice-guide-template.md` (read it with `read_skill_file`). Its
+most important part is the set of copy samples: writers learn voice by
+example. Write the guide in the language the client's team works in.
 
-The goal: a document a new writer can pick up and immediately produce
-on-brand copy without ever having worked with this brand before.
+The guide is a draft in the chat. There is no write tool for the brand
+manual's voice or for client guidance today: give the guide ready to paste into
+the brand manual, or offer `create_task`. Only palette and fonts have write
+tools (`update_brand_palette`, `update_brand_fonts`), which the user approves. Never say the guide was saved unless the tool call succeeded.
 
-```markdown
-# Brand Voice Guidelines
-## [Brand Name]
-**Last updated:** [date] | **Mode:** [Analyzed / Built] | **Version:** 1.0
+## Related Skills
 
----
-
-## Who We're Talking To
-[ICP summary from Step 0 — one paragraph. This is the north star.]
-
----
-
-## Voice in One Paragraph
-[2–3 sentences that capture the essence of the brand voice. Should be
-vivid enough that a writer knows immediately if something feels right.]
-
----
-
-## Voice Dimensions
-
-Formal     [1  2  3  4  5  6  7  8  9  10]  Casual      → [X/10]
-Serious    [1  2  3  4  5  6  7  8  9  10]  Playful     → [X/10]
-Technical  [1  2  3  4  5  6  7  8  9  10]  Simple      → [X/10]
-Reserved   [1  2  3  4  5  6  7  8  9  10]  Bold        → [X/10]
-
-[One paragraph explaining the strategic reasoning behind these scores]
-
----
-
-## Brand Personality
-**Primary archetype:** [name]
-**Secondary archetype:** [name, if applicable]
-[Two sentences on why this fits the brand and ICP]
-
----
-
-## Voice Chart
-
-| Our voice IS        | Our voice IS NOT     |
-|---------------------|----------------------|
-| [trait]             | [anti-trait]         |
-| [trait]             | [anti-trait]         |
-| [trait]             | [anti-trait]         |
-| [trait]             | [anti-trait]         |
-
----
-
-## Tone by Context
-| Context             | Tone                 | Example              |
-|---------------------|----------------------|----------------------|
-| Homepage hero       |                      |                      |
-| Product description |                      |                      |
-| Blog post           |                      |                      |
-| CTA buttons         |                      |                      |
-| Error messages      |                      |                      |
-| Social media        |                      |                      |
-| Email subject lines |                      |                      |
-
----
-
-## Vocabulary
-
-### Words We Use
-- Action verbs: [list]
-- Adjectives: [list]
-- Value words: [list]
-
-### Words We Avoid
-[List with one-line reason for each]
-
-### Signature Phrases
-[Recurring patterns and linguistic habits]
-
----
-
-## Writing Guidelines
-
-**DO:**
-- [Specific, actionable instruction]
-- [Example included for each]
-
-**DON'T:**
-- [Specific anti-pattern]
-- [Example included for each]
-
----
-
-## Messaging Hierarchy
-
-**Tagline:** [under 10 words]
-**Value propositions:** [3–5, one sentence each]
-**Elevator pitch:** [75 words, conversational]
-**Boilerplate:** [100–150 words, for press/bios]
-
----
-
-## Copy Samples
-
-Eight examples covering different contexts. These are the most important
-part of this document — writers learn voice by example, not description.
-
-1. Homepage headline
-2. Product description paragraph
-3. Blog post opening
-4. Social media post
-5. Email subject line
-6. CTA button text
-7. Error message
-8. Customer thank-you message
-
----
-
-## Consistency Notes
-[From Mode A only: channel-by-channel audit + overall score + top 3
-consistency improvements recommended]
-```
-
----
-
-## Cross-Skill Integration
-
-- `BRAND-VOICE.md` feeds directly into `marketing-copywriting` — always load it
-  before generating or validating any copy
-- If `COMPETITOR-REPORT.md` exists → use it for voice differentiation
-  analysis in Mode A and voice positioning in Mode B
-- Suggest follow-up: `/marketing-copywriting` to generate or validate copy using
-  this voice guide
+- `marketing-copywriting` — write or validate copy using this voice.
+- `marketing-competitors-analysis` — map competitors' positioning before
+  choosing an unoccupied voice territory.
