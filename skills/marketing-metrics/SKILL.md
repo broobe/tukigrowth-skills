@@ -1,15 +1,11 @@
 ---
 name: marketing-metrics
 version: 1.0.0
-description: >
-  How to read and explain the marketing metrics TukiGrowth shows: ads (CTR, CPC,
-  CPM, CPA, ROAS, conversions, reach and frequency), web analytics (sessions,
-  users, conversion rate), Search Console (clicks, impressions, CTR, position),
-  store (revenue, orders, average order value, refunds), social (impressions,
-  reach, engagements, engagement rate) and email (delivery, open, click,
-  click-to-open, bounce and unsubscribe rates). Use it whenever an answer quotes
-  these figures, or the user asks "qué es el ROAS", "está bien mi CTR", "por qué
-  subió el CPA", "qué significa alcance vs impresiones".
+description: >-
+  How to read and explain the metrics TukiGrowth shows: ads, web analytics,
+  Search Console, store, social and email. Use whenever an answer quotes these
+  figures or the user asks what one means or why it changed ("¿está bien mi
+  CTR?").
 category: metrics
 tags: [glossary, metrics, ads, analytics, social, email, ecommerce, seo]
 loading:

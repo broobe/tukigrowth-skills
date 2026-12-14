@@ -1,7 +1,7 @@
 # KPIs by funnel stage
 
 Use the block that matches the client's funnel framework (see the
-`funnel-strategy` skill). Pick one primary KPI per objective; the rest are
+`marketing-funnels` skill). Pick one primary KPI per objective; the rest are
 secondary or diagnostic.
 
 ## TOFU / MOFU / BOFU

@@ -1,14 +1,11 @@
 ---
 name: marketing-copywriting
 version: 1.1.0
-description: >
-  Validates existing copy or writes new copy for the current client: social
-  posts, ads, emails and subject lines, landing and website pages, headlines,
-  CTAs and product descriptions. Use when the user asks "revisá este copy",
-  "¿funciona este titular?", "escribime el copy de la landing", "mejorá este
-  CTA", "validá este anuncio", "armame 3 versiones del post", "hacelo sonar
-  mejor", or any request about the quality or creation of marketing text.
-  Load it before writing or evaluating marketing copy, even for small edits.
+description: >-
+  Writes or validates marketing copy for the client: social posts, ads, emails,
+  landing pages, headlines, CTAs and product descriptions. Use before writing or
+  reviewing any marketing text, even small edits ("revisá este copy", "mejorá
+  este CTA").
 category: content
 tags:
   - copywriting

@@ -23,7 +23,7 @@ Covers:
 
 ---
 
-### `funnel-strategy` — v1.0.0
+### `marketing-funnels` — v1.0.0
 
 Opinionated guidance for selecting and applying marketing funnel frameworks.
 
@@ -40,7 +40,7 @@ Responds in Spanish by default.
 
 ---
 
-### `digital-marketing-strategy-tactics` — v1.0.0
+### `marketing-strategies` — v1.0.0
 
 Explains the difference between strategy, hypothesis, initiative, and tactic in digital marketing.
 
@@ -119,14 +119,16 @@ TukiGrowth keys in the frontmatter:
 | `eligibility` | `modules` (any of the client's modules), `levels` (user experience level), `sections` (assistant sections); empty means every client |
 | `loading` | `mode`: `on_demand` (the assistant loads it from the index), `section` (suggested in `eligibility.sections`, needs `sectionSummary`), `after_tool` (attached after the tools in `afterTools`), `always` |
 
+Keep `description` under about 260 characters: the assistant's skill index holds 3,000 characters for every eligible skill, and a skill that does not fit is invisible to it. Put extra trigger phrases in the evals.
+
 Every skill ships `evals/evals.json` (`id`, `name`, `prompt`, `expected_output`). `tukigrowth-api` stays a Claude Code skill for API clients and is not imported.
 
 | Skill (key) | Directory | Category | Loading |
 |-------------|-----------|----------|---------|
 | `marketing-objectives` | `marketing-objectives` | objectives | on demand, strategy module |
-| `objective-framework-advisor` | `marketing-objective-framework` | objectives | on demand, strategy module |
-| `funnel-strategy` | `marketing-funnels` | strategy | section (strategy) |
-| `digital-marketing-strategy-tactics` | `marketing-strategies` | strategy | on demand |
+| `marketing-objective-framework` | `marketing-objective-framework` | objectives | on demand, strategy module |
+| `marketing-funnels` | `marketing-funnels` | strategy | section (strategy) |
+| `marketing-strategies` | `marketing-strategies` | strategy | on demand |
 | `marketing-copywriting` | `marketing-copywriting` | content | on demand, content, ads or email modules |
 | `marketing-brand-voice` | `marketing-brand-voice` | brand | section (business context, brand manual) |
 | `marketing-competitors-analysis` | `marketing-competitors-analysis` | strategy | on demand, market insights module |

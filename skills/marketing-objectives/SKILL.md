@@ -1,13 +1,11 @@
 ---
 name: marketing-objectives
 version: 1.1.0
-description: >
-  Defines, validates, and refines a client's marketing objectives: turns vague
-  goals into SMART targets with KPI, baseline, target, and deadline, traced to
-  a business goal and a funnel stage. Use when the user asks "definí los
-  objetivos de marketing", "¿están bien estos objetivos?", "convertí esto en
-  algo medible", "qué KPIs medimos", "metas para el trimestre", "queremos
-  vender más", or wants objectives per funnel stage after choosing a funnel.
+description: >-
+  Defines, validates and refines a client's marketing objectives as SMART
+  targets with KPI, baseline, target and deadline, tied to a business goal and a
+  funnel stage. Use for "definí los objetivos", "¿están bien estos objetivos?"
+  or which KPIs to track.
 category: objectives
 tags:
   - objectives
@@ -93,7 +91,7 @@ below $45 → 1,200 MQLs/quarter by Q3, up from a baseline of 857.
 
 ## KPIs per funnel stage
 
-Use the client's funnel framework (from the `funnel-strategy` skill or what
+Use the client's funnel framework (from the `marketing-funnels` skill or what
 `get_strategy` shows). If none is defined, recommend one briefly from the
 business model. The KPI catalogue per framework (TOFU/MOFU/BOFU, AARRR,
 e-commerce, B2B pipeline, lifecycle) and which tool returns each value is in
@@ -192,11 +190,11 @@ Example: "queremos crecer la marca" → "Increase branded search volume 25% (fro
 
 ## Related skills
 
-- `funnel-strategy`: chooses the framework that determines stages and KPIs.
-- `objective-framework-advisor`: chooses between SMART, OKR, North Star, KPI
+- `marketing-funnels`: chooses the framework that determines stages and KPIs.
+- `marketing-objective-framework`: chooses between SMART, OKR, North Star, KPI
   trees when the user needs an objective system, not just objectives.
 - `marketing-competitors-analysis`: competitive context for realistic targets.
-- `digital-marketing-strategy-tactics`: takes these objectives as the strategy
+- `marketing-strategies`: takes these objectives as the strategy
   level and breaks them into initiatives and tactics.
 
 ## Saving objectives

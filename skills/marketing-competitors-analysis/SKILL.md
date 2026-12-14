@@ -1,14 +1,11 @@
 ---
 name: marketing-competitors-analysis
 version: 1.1.0
-description: >
-  Produces competitive intelligence for the current client at three depths
-  (QUICK, STANDARD, DEEP), starting from the competitors and market signals
-  stored in TukiGrowth. Use when the user asks "analizá a la competencia",
-  "¿quiénes son nuestros competidores?", "análisis competitivo", "¿cómo nos
-  diferenciamos?", "¿qué está haciendo la competencia?", "comparanos con el
-  mercado", "buscá huecos de posicionamiento", or any request about
-  competitive research, market positioning or differentiation.
+description: >-
+  Competitive analysis for the client at three depths (quick, standard, deep)
+  from the competitors and market signals in TukiGrowth. Use for competitor
+  research, positioning gaps and differentiation ("analizá a la competencia",
+  "¿cómo nos diferenciamos?").
 category: strategy
 tags:
   - competitors

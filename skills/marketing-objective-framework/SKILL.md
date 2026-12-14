@@ -1,13 +1,11 @@
 ---
-name: objective-framework-advisor
+name: marketing-objective-framework
 version: 1.1.0
-description: >
-  Helps choose and set up the goal-setting framework for a client's marketing,
-  growth, or go-to-market planning: SMART, OKR, North Star Metric, KPI tree,
-  Balanced Scorecard, or AARRR, with metrics, owners, and review cadence. Use
-  when the user asks "¿SMART u OKR?", "qué framework de objetivos usamos",
-  "cuál es más moderno", "diferencia entre OKR y North Star", or wants to turn
-  the business context into a practical objective system.
+description: >-
+  Helps choose the goal-setting framework for a client (SMART, OKR, North Star
+  Metric, KPI tree, Balanced Scorecard) with metrics, owners and review cadence.
+  Use for "¿SMART u OKR?" or to turn the business context into an objective
+  system.
 category: objectives
 tags:
   - objectives
@@ -94,7 +92,7 @@ assumption and state it.
   isolated campaign outputs.
 - **AARRR**: the problem is growth funnel design or diagnosis (acquisition,
   activation, retention, revenue, referral). It is a funnel framework, not a
-  company-wide management system; for funnel choice, see `funnel-strategy`.
+  company-wide management system; for funnel choice, see `marketing-funnels`.
 - **KPI tree**: the top business outcome is known and must be decomposed into
   drivers for diagnosis or performance management.
 - **Balanced Scorecard**: mature organization with broad executive planning

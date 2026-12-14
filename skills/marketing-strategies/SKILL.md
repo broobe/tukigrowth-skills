@@ -1,14 +1,10 @@
 ---
-name: digital-marketing-strategy-tactics
+name: marketing-strategies
 version: 1.1.0
-description: >
-  Explains and applies the difference between strategy, hypothesis,
-  initiative and tactic in digital marketing planning, and sorts a client's
-  plan into those levels. Use when the user asks "¿cuál es la diferencia entre
-  estrategia y táctica?", "¿cómo estructuro el plan de marketing?", "¿qué es
-  una hipótesis de crecimiento?", "nuestra estrategia es hacer TikTok, ¿está
-  bien?", "ordená este plan", or any request about marketing planning,
-  connecting objectives to actions, or organizing digital marketing efforts.
+description: >-
+  Explains strategy, hypothesis, initiative and tactic in digital marketing and
+  sorts a client's plan into those levels. Use to structure a marketing plan,
+  connect objectives to actions or check a "strategy" that is really a tactic.
 category: strategy
 tags:
   - strategy

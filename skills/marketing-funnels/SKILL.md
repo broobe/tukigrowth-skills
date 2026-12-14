@@ -1,13 +1,11 @@
 ---
-name: funnel-strategy
+name: marketing-funnels
 version: 1.1.0
-description: >
-  Selects, compares, and applies marketing funnel frameworks for a client:
-  TOFU/MOFU/BOFU, extended funnel, AARRR, flywheel, e-commerce, B2B pipeline,
-  and hybrid models, based on the client's bottleneck and data. Use when the
-  user asks "¿qué funnel conviene?", "¿TOFU, MOFU y BOFU siguen vigentes?",
-  "diferencia entre AARRR y flywheel", "dónde se cae el embudo", "mapear
-  adquisición y retención", or needs funnel stages before setting objectives.
+description: >-
+  Chooses and applies a funnel framework for the client (TOFU/MOFU/BOFU, AARRR,
+  flywheel, e-commerce, B2B pipeline) from its bottleneck and data. Use to
+  compare funnels, find where the funnel drops or define stages before setting
+  objectives.
 category: strategy
 tags:
   - funnel

@@ -1,14 +1,10 @@
 ---
 name: marketing-brand-voice
 version: 1.1.0
-description: >
-  Analyzes, builds or validates the current client's brand voice, using the
-  brand profile, brand manual, published posts, website content and emails
-  held in TukiGrowth. Use when the user asks "analizá la voz de la marca",
-  "armá la guía de tono", "¿esto suena a nosotros?", "¿este copy es on-brand?",
-  "definí el tono de comunicación", "creá el manual de voz", or any request
-  about how a brand sounds, communicates or presents itself in writing. Load
-  it before writing voice guidelines or checking copy consistency.
+description: >-
+  Analyzes, defines or checks the client's brand voice from the brand profile,
+  manual and published content. Use for tone guides, on-brand checks ("¿esto
+  suena a nosotros?"), words to use or avoid and the messaging hierarchy.
 category: brand
 tags:
   - brand-voice
