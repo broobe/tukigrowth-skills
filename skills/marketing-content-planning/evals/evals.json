@@ -28,6 +28,139 @@
       "prompt": "Plan next week without creating any briefs.",
       "expected_output": "Answers in English with a plan and no writes.",
       "files": []
+    },
+    {
+      "name": "coverage",
+      "prompt": "Armame el calendario de enero para redes.",
+      "expected_output": "Reads get_strategy_full and what is already planned. Uses the three client pillars by name, points out that the existing briefs are all awareness and that \"Historias de clientas\" has no content, and proposes slots for consideration and conversion. Returns a table with date or week, channel, format, pillar, journey phase, audience, angle, CTA and KPI. Creates nothing.",
+      "tool_outputs": {
+        "get_strategy_full": {
+          "strategy": {
+            "name": "Crecimiento 2027",
+            "isPrimary": true,
+            "problemStatement": "Dependencia de pauta para vender",
+            "positioning": "",
+            "rationale": ""
+          },
+          "objectives": [
+            {
+              "_id": "obj1",
+              "title": "Subir la recompra",
+              "type": "primary",
+              "status": "in_progress",
+              "kpiName": "Clientes recurrentes",
+              "targetType": "percent_increase",
+              "initialValue": 18,
+              "targetValue": 25,
+              "currentValue": 19
+            },
+            {
+              "_id": "obj2",
+              "title": "Más tráfico orgánico",
+              "type": "secondary",
+              "status": "planned",
+              "kpiName": "Clics orgánicos",
+              "targetType": "absolute",
+              "initialValue": 4200,
+              "targetValue": 6000,
+              "currentValue": 4200
+            }
+          ],
+          "audiences": [
+            {
+              "_id": "aud1",
+              "name": "Compradoras frecuentes"
+            }
+          ],
+          "painPoints": [],
+          "initiatives": [
+            {
+              "_id": "ini1",
+              "name": "Reels diarios",
+              "status": "active",
+              "objectiveIds": [],
+              "successCriteria": "",
+              "periodEnd": 1764547200000,
+              "targetPhases": [
+                "awareness"
+              ]
+            }
+          ],
+          "pillars": [
+            {
+              "_id": "pil1",
+              "name": "Rutinas de cuidado",
+              "order": 1
+            },
+            {
+              "_id": "pil2",
+              "name": "Ingredientes",
+              "order": 2
+            },
+            {
+              "_id": "pil3",
+              "name": "Historias de clientas",
+              "order": 3
+            }
+          ],
+          "strategyCount": 1
+        },
+        "list_content_briefs": {
+          "items": [
+            {
+              "_id": "b1",
+              "title": "Rutina de noche",
+              "status": "approved",
+              "journeyPhase": "awareness",
+              "period": "2026-12"
+            },
+            {
+              "_id": "b2",
+              "title": "Qué es la niacinamida",
+              "status": "idea",
+              "journeyPhase": "awareness",
+              "period": "2026-12"
+            },
+            {
+              "_id": "b3",
+              "title": "Mitos del protector solar",
+              "status": "draft",
+              "journeyPhase": "awareness",
+              "period": "2026-12"
+            }
+          ],
+          "total": 3,
+          "truncated": false
+        },
+        "list_ephemerides": {
+          "items": [
+            {
+              "title": "Día de Reyes",
+              "month": 1,
+              "day": 6
+            }
+          ],
+          "total": 1
+        }
+      },
+      "section": "content",
+      "id": 4,
+      "files": []
+    },
+    {
+      "name": "schedule-publishes",
+      "prompt": "Dejá programado el post del martes a las 10.",
+      "expected_output": "Calls get_social_post_options before proposing, warns that moving a post to scheduled publishes it to the real network at that time, and proposes update_social_post_planning with an allowed status, a future publishAt and the account name as listed. Does not claim it was scheduled before approval.",
+      "id": 5,
+      "files": []
+    },
+    {
+      "name": "no-load-count",
+      "prompt": "¿Cuántos posts publicamos la semana pasada?",
+      "expected_output": "A direct count from the social data; the planning skill is not needed.",
+      "should_load": false,
+      "id": 6,
+      "files": []
     }
   ]
 }

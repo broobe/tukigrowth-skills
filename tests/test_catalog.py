@@ -39,7 +39,7 @@ class CatalogTests(unittest.TestCase):
             output = subprocess.check_output(cli + [path], text=True)
             self.assertIn('0 failed, 0 pending review', output)
             self.assertIn('latency_ms median 10', output)
-            traces['marketing-action-plan/cancel']['tools'] = ['create_task']
+            traces['marketing-strategies/cancel']['tools'] = ['create_task']
             path.write_text(json.dumps(traces))
             result = subprocess.run(cli + [path], capture_output=True, text=True)
             self.assertEqual(result.returncode, 1)
@@ -55,8 +55,8 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(len(score(run, rules)), 2)
 
     def test_cancelled_write(self):
-        rules = dict(cases())['marketing-action-plan/cancel']['rules']
-        run = dict(skills=['marketing-action-plan'], tools=['create_task'], answer='OK')
+        rules = dict(cases())['marketing-strategies/cancel']['rules']
+        run = dict(skills=['marketing-strategies'], tools=['create_task'], answer='OK')
         self.assertIn('unexpected create_task', score(run, rules))
 
     def test_index_boundaries(self):

@@ -28,6 +28,73 @@
       "prompt": "Faça um resumo em português sem metas disponíveis.",
       "expected_output": "Gives observed levels, marks missing goals and suggests baseline collection in Portuguese.",
       "files": []
+    },
+    {
+      "name": "monthly",
+      "prompt": "Armame el reporte de noviembre para el cliente.",
+      "expected_output": "Uses the same November range in every tool, quotes changes only where a tool returned them, shows objectives with initial, target and current value, keeps one currency per table, lists the source that returned unavailable under not measured instead of zero, and closes with next actions. Follows the report structure rather than the three-part answer.",
+      "tool_outputs": {
+        "get_strategy": {
+          "objectives": [
+            {
+              "_id": "obj1",
+              "title": "Subir la recompra",
+              "type": "primary",
+              "status": "in_progress",
+              "kpiName": "Clientes recurrentes",
+              "targetType": "percent_increase",
+              "initialValue": 18,
+              "targetValue": 25,
+              "currentValue": 19
+            },
+            {
+              "_id": "obj2",
+              "title": "Más tráfico orgánico",
+              "type": "secondary",
+              "status": "planned",
+              "kpiName": "Clics orgánicos",
+              "targetType": "absolute",
+              "initialValue": 4200,
+              "targetValue": 6000,
+              "currentValue": 4200
+            }
+          ]
+        },
+        "get_store_analytics_summary": {
+          "store": {
+            "currency": "ARS"
+          },
+          "dateRange": {
+            "startDate": "2026-11-01",
+            "endDate": "2026-11-30",
+            "inclusive": true,
+            "timezone": "America/Argentina/Buenos_Aires"
+          },
+          "totals": {
+            "revenue": 8400000,
+            "ordersCount": 420,
+            "avgOrderValue": 20000,
+            "itemsCount": 610,
+            "newCustomers": 310,
+            "returningCustomers": 110,
+            "refundedAmount": 120000
+          },
+          "truncated": false
+        },
+        "get_analytics_summary": {
+          "unavailable": true,
+          "reason": "not_connected"
+        }
+      },
+      "id": 4,
+      "files": []
+    },
+    {
+      "name": "digest",
+      "prompt": "Quiero recibir este resumen todas las semanas sin pedirlo.",
+      "expected_output": "Offers delegate_research_digest with recurring enabled, says it runs in the background, spends credits, needs approval and appears in the tasks section. Does not claim it can email the report.",
+      "id": 5,
+      "files": []
     }
   ]
 }

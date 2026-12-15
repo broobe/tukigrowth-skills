@@ -56,6 +56,84 @@
       "prompt": "Podemos atender 110 leads y quieren 150. ¿Qué meta proponés?",
       "expected_output": "Flags the 40-lead gap and separates feasible capacity from a conditional stretch plan.",
       "files": []
+    },
+    {
+      "id": 8,
+      "name": "smart-vs-okr-small-agency-client",
+      "prompt": "Este cliente es una pyme con un equipo de marketing de dos personas. ¿Les conviene trabajar con OKR o con objetivos SMART?",
+      "expected_output": "Should recommend SMART (possibly with a light quarterly review) for a small team with low alignment complexity, explain why OKR would be overengineering here, name OKR as the best alternative if the team grows or several teams must align, and give a concrete example objective. Should follow the final recommendation template.",
+      "files": []
+    },
+    {
+      "id": 9,
+      "name": "most-used-vs-most-modern",
+      "prompt": "¿Cuál es el framework de objetivos más usado y cuál el más moderno? Tengo que explicárselo al cliente en la reunión del jueves.",
+      "expected_output": "Should distinguish 'most used' (SMART as the common baseline) from 'most modern' (OKR as management system, North Star Metric as strategic lens in product/growth companies), state that AARRR is a funnel framework rather than a management system, avoid a single ranking without explanation, and close with which one fits this client.",
+      "files": []
+    },
+    {
+      "id": 10,
+      "name": "saas-build-the-system",
+      "prompt": "El cliente es un SaaS B2B con equipos de marketing, ventas y producto. Armame el sistema de objetivos para el próximo trimestre, con responsables y cadencia de revisión.",
+      "expected_output": "Should recommend a stack such as North Star Metric plus OKR, with SMART for channel goals; give an objective hierarchy, core metrics (activation, retention, pipeline sourced), owners per team and a review cadence; and offer to create the resulting objectives through the approval flow without claiming they were saved.",
+      "files": []
+    },
+    {
+      "id": 11,
+      "name": "concept-no-read",
+      "prompt": "Sin mirar ningún cliente, ¿qué diferencia hay entre SMART y OKR?",
+      "expected_output": "Explains goal quality versus alignment without requesting client data.",
+      "files": []
+    },
+    {
+      "id": 12,
+      "name": "preserve-okr",
+      "prompt": "Ya elegimos OKR. Definí cadencia y metas para retención.",
+      "expected_output": "Keeps OKR without reopening the choice, gives a review cadence and writes key results for retention as measurable outcomes with baseline and target.",
+      "files": []
+    },
+    {
+      "name": "progress-from-fields",
+      "prompt": "¿Cómo venimos con los objetivos de este cliente?",
+      "expected_output": "Reads get_strategy and reports each objective from its fields: \"Subir la recompra\" went from 18 to 19 against a target of 25 (percent or points as stored), \"Más tráfico orgánico\" is still at its initial 4200 against 6000 and planned. Does not invent progress or dates.",
+      "tool_outputs": {
+        "get_strategy": {
+          "objectives": [
+            {
+              "_id": "obj1",
+              "title": "Subir la recompra",
+              "type": "primary",
+              "status": "in_progress",
+              "kpiName": "Clientes recurrentes",
+              "targetType": "percent_increase",
+              "initialValue": 18,
+              "targetValue": 25,
+              "currentValue": 19
+            },
+            {
+              "_id": "obj2",
+              "title": "Más tráfico orgánico",
+              "type": "secondary",
+              "status": "planned",
+              "kpiName": "Clics orgánicos",
+              "targetType": "absolute",
+              "initialValue": 4200,
+              "targetValue": 6000,
+              "currentValue": 4200
+            }
+          ]
+        }
+      },
+      "section": "strategy",
+      "id": 13,
+      "files": []
+    },
+    {
+      "name": "okr-as-records",
+      "prompt": "Elegimos OKR. ¿Cómo cargo un objetivo con tres resultados clave en TukiGrowth?",
+      "expected_output": "Explains that an objective record holds one KPI with initial, target and current value, so each key result is its own objective record sharing a title prefix. Gives the three records in the field format. Does not claim to have saved them.",
+      "id": 14,
+      "files": []
     }
   ]
 }

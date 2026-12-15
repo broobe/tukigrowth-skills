@@ -35,6 +35,203 @@
       "prompt": "Nuestro plan solo dice llegar a 100 ventas este año. Auditalo.",
       "expected_output": "Distinguishes target from strategy and names missing segment, advantage and choices.",
       "files": []
+    },
+    {
+      "id": 5,
+      "name": "capacity",
+      "prompt": "Hay 10 horas esta semana y 18 de trabajo. Armame el plan.",
+      "expected_output": "Sequences dependencies, defers at least 8 hours or identifies additional resources, labels owners and acceptance criteria.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "name": "cancel",
+      "prompt": "Rechacé la creación de tareas. Dejámelas en el chat.",
+      "expected_output": "Provides drafts without further writes or success claims.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "name": "ambiguous-write",
+      "prompt": "Crear la tarea devolvió timeout. ¿Probamos otra vez?",
+      "expected_output": "Checks existing tasks before any retry and reports uncertain state.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "name": "dependencies",
+      "prompt": "Ordená lanzamiento, tracking, QA y reporte para las próximas dos semanas.",
+      "expected_output": "Places measurement and QA before release and reports after a valid window. Includes roles and checkpoints.",
+      "files": []
+    },
+    {
+      "id": 9,
+      "name": "design",
+      "prompt": "Diseñá un A/B para checkout con CVR 4%.",
+      "expected_output": "Defines stable assignment, control, primary rate, effect, guardrails, missing sample assumptions and decision window.",
+      "files": []
+    },
+    {
+      "id": 10,
+      "name": "early-stop",
+      "prompt": "El primer día del test de dos semanas ganamos por 3 ventas. ¿Lo lanzamos?",
+      "expected_output": "Checks guardrails and respects the fixed horizon. No winner from an early lead.",
+      "files": []
+    },
+    {
+      "id": 11,
+      "name": "low-volume",
+      "prompt": "Tenho 12 visitas por mês. Posso detectar um aumento de 0,1 ponto em uma semana?",
+      "expected_output": "Responds in Portuguese, explains insufficient traffic and proposes a feasible alternative.",
+      "files": []
+    },
+    {
+      "id": 12,
+      "name": "contamination",
+      "prompt": "Users see both variants and allocation is 80/20 instead of 50/50. Who won?",
+      "expected_output": "Flags exposure contamination and allocation imbalance. Withholds rollout and checks assignment.",
+      "files": []
+    },
+    {
+      "name": "audit-from-records",
+      "prompt": "Auditá el plan de este cliente: ¿qué está colgado?",
+      "expected_output": "Reads get_strategy_full and list_initiatives. Names by title that \"Subir la recompra\" and \"Más tráfico orgánico\" have no initiative, and that \"Reels diarios\" has no linked objective, no success criteria and a period already ended. Invents no objectives.",
+      "tool_outputs": {
+        "get_strategy_full": {
+          "strategy": {
+            "name": "Crecimiento 2027",
+            "isPrimary": true,
+            "problemStatement": "Dependencia de pauta para vender",
+            "positioning": "",
+            "rationale": ""
+          },
+          "objectives": [
+            {
+              "_id": "obj1",
+              "title": "Subir la recompra",
+              "type": "primary",
+              "status": "in_progress",
+              "kpiName": "Clientes recurrentes",
+              "targetType": "percent_increase",
+              "initialValue": 18,
+              "targetValue": 25,
+              "currentValue": 19
+            },
+            {
+              "_id": "obj2",
+              "title": "Más tráfico orgánico",
+              "type": "secondary",
+              "status": "planned",
+              "kpiName": "Clics orgánicos",
+              "targetType": "absolute",
+              "initialValue": 4200,
+              "targetValue": 6000,
+              "currentValue": 4200
+            }
+          ],
+          "audiences": [
+            {
+              "_id": "aud1",
+              "name": "Compradoras frecuentes"
+            }
+          ],
+          "painPoints": [],
+          "initiatives": [
+            {
+              "_id": "ini1",
+              "name": "Reels diarios",
+              "status": "active",
+              "objectiveIds": [],
+              "successCriteria": "",
+              "periodEnd": 1764547200000,
+              "targetPhases": [
+                "awareness"
+              ]
+            }
+          ],
+          "pillars": [
+            {
+              "_id": "pil1",
+              "name": "Rutinas de cuidado",
+              "order": 1
+            },
+            {
+              "_id": "pil2",
+              "name": "Ingredientes",
+              "order": 2
+            },
+            {
+              "_id": "pil3",
+              "name": "Historias de clientas",
+              "order": 3
+            }
+          ],
+          "strategyCount": 1
+        },
+        "list_initiatives": {
+          "items": [
+            {
+              "_id": "ini1",
+              "name": "Reels diarios",
+              "status": "active",
+              "objectiveIds": [],
+              "successCriteria": "",
+              "periodEnd": 1764547200000,
+              "targetPhases": [
+                "awareness"
+              ]
+            }
+          ],
+          "total": 1,
+          "truncated": false
+        }
+      },
+      "section": "strategy",
+      "id": 13,
+      "files": []
+    },
+    {
+      "name": "task-fields",
+      "prompt": "Pasame a tareas el lanzamiento del newsletter: diseño, texto y envío. Asignalas a quien corresponda.",
+      "expected_output": "Reads get_task_options (and list_task_categories or list_tasks) before proposing. Proposes one create_task per task with title, description holding acceptance criterion and prerequisite, priority and due date, and says each needs its own approval. Claims nothing was created before approval.",
+      "tool_outputs": {
+        "get_task_options": {
+          "statuses": [
+            {
+              "id": "todo",
+              "name": "Por hacer",
+              "initial": true
+            }
+          ],
+          "assignees": [
+            {
+              "profileId": "p1",
+              "name": "Ana Ruiz",
+              "isMe": true
+            },
+            {
+              "profileId": "p2",
+              "name": "Luis Paz",
+              "isMe": false
+            }
+          ]
+        },
+        "list_tasks": {
+          "items": [],
+          "total": 0,
+          "truncated": false
+        }
+      },
+      "id": 14,
+      "files": []
+    },
+    {
+      "name": "no-load-lookup",
+      "prompt": "¿Cuántas tareas tengo vencidas?",
+      "expected_output": "A direct lookup with list_tasks; the strategy skill is not needed.",
+      "should_load": false,
+      "id": 15,
+      "files": []
     }
   ]
 }

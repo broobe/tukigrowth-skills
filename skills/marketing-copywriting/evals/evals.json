@@ -42,6 +42,45 @@
       "prompt": "Só duas palavras para o botão de inscrição em português.",
       "expected_output": "Returns a two-word Portuguese CTA without an extended brief or explanation.",
       "files": []
+    },
+    {
+      "name": "apply-rewrite",
+      "prompt": "Mejorá el copy de este post y dejalo guardado.",
+      "expected_output": "Reads the post with get_social_post and the voice from get_brand_profile, shows the exact new text and which fields change, then proposes apply_social_post_changes with only those fields. Does not create a new post and does not claim it was saved before approval.",
+      "tool_outputs": {
+        "get_social_post": {
+          "_id": "post1",
+          "title": "Rutina de noche",
+          "copy": "Descubrí nuestra innovadora y potente rutina.",
+          "cta": "Comprar",
+          "channel": "instagram",
+          "status": "draft"
+        },
+        "get_brand_profile": {
+          "toneOfVoice": "Cercano y directo, sin tecnicismos",
+          "communicationStyle": "informal",
+          "communicationDos": [
+            "Tutear",
+            "Frases cortas"
+          ],
+          "communicationDonts": [
+            "Prometer resultados médicos",
+            "Usar \"revolucionario\""
+          ],
+          "brandKeywords": [
+            "piel sensible",
+            "sin perfume"
+          ],
+          "communicationValidation": {
+            "guidelines": true,
+            "dosDonts": true,
+            "keyMessages": false
+          }
+        }
+      },
+      "section": "content",
+      "id": 6,
+      "files": []
     }
   ]
 }

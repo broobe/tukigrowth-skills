@@ -65,7 +65,7 @@ One goal per landing page: remove navigation and secondary CTAs where possible.
 - The first line carries the hook: it is what shows before "ver más".
 - One idea per post; match the format the client's performance data favors.
 - End with one action (comment, save, link in bio, DM).
-- Hashtags and emoji only if the brand manual allows them.
+- Hashtags and emoji only if the brand profile's do's and don'ts allow them.
 - Offer 2–3 variations of the hook, not of the whole post.
 
 ## Ads

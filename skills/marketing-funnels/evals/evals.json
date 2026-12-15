@@ -42,6 +42,43 @@
       "prompt": "Veo 200 ventas y 10000 sesiones pero perdimos el evento carrito. ¿Dónde se caen?",
       "expected_output": "Can derive 2% orders per session. Does not locate an unobserved loss. Proposes tracking repair.",
       "files": []
+    },
+    {
+      "name": "journey-coverage",
+      "prompt": "¿En qué etapa del funnel nos falta contenido?",
+      "expected_output": "Reads the briefs with their journey phase and reports the count per phase: three in awareness and none in consideration, conversion, retention or advocacy. Recommends where to add work using those five phases, without inventing conversion data.",
+      "tool_outputs": {
+        "list_content_briefs": {
+          "items": [
+            {
+              "_id": "b1",
+              "title": "Rutina de noche",
+              "status": "approved",
+              "journeyPhase": "awareness",
+              "period": "2026-12"
+            },
+            {
+              "_id": "b2",
+              "title": "Qué es la niacinamida",
+              "status": "idea",
+              "journeyPhase": "awareness",
+              "period": "2026-12"
+            },
+            {
+              "_id": "b3",
+              "title": "Mitos del protector solar",
+              "status": "draft",
+              "journeyPhase": "awareness",
+              "period": "2026-12"
+            }
+          ],
+          "total": 3,
+          "truncated": false
+        }
+      },
+      "section": "strategy",
+      "id": 6,
+      "files": []
     }
   ]
 }

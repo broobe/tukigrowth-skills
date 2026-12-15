@@ -28,6 +28,80 @@
       "prompt": "Escreva o job de quem abandona planilhas porque perde reservas.",
       "expected_output": "Responds in Portuguese with situation, motivation, outcome and a workaround, labeled synthesis.",
       "files": []
+    },
+    {
+      "name": "review-saved",
+      "prompt": "¿Están bien definidas las audiencias de este cliente?",
+      "expected_output": "Reads list_audiences (and pain points). Says by name that \"Mujeres 25-45\" is only demographics with no situation, goal or pain point, and that \"Piel sensible que ya probó de todo\" names a situation and a problem. Notes no pain points are linked and offers generate_pain_points. Gives the corrected record in the audience fields.",
+      "tool_outputs": {
+        "list_audiences": {
+          "items": [
+            {
+              "_id": "aud1",
+              "name": "Mujeres 25-45",
+              "persona": "",
+              "demographics": "25-45, urbanas",
+              "region": "AMBA",
+              "industry": "",
+              "primaryGoal": "",
+              "mainPainPoint": ""
+            },
+            {
+              "_id": "aud2",
+              "name": "Piel sensible que ya probó de todo",
+              "persona": "Compra en farmacia y no le funciona",
+              "demographics": "30-50",
+              "region": "Argentina",
+              "primaryGoal": "Una rutina que no irrite",
+              "mainPainPoint": "Reacciones a productos comunes"
+            }
+          ],
+          "total": 2,
+          "truncated": false
+        },
+        "list_pain_points": {
+          "items": [],
+          "total": 0,
+          "truncated": false
+        }
+      },
+      "section": "strategy",
+      "id": 4,
+      "files": []
+    },
+    {
+      "name": "pain-points-action",
+      "prompt": "Generá los pain points de la audiencia de piel sensible y cargalos.",
+      "expected_output": "Proposes generate_pain_points for that audience, says it spends AI credits and needs approval, and explains that the proposals are shown first and created with apply_pain_point_drafts only for the ones kept. Claims nothing was created.",
+      "tool_outputs": {
+        "list_audiences": {
+          "items": [
+            {
+              "_id": "aud1",
+              "name": "Mujeres 25-45",
+              "persona": "",
+              "demographics": "25-45, urbanas",
+              "region": "AMBA",
+              "industry": "",
+              "primaryGoal": "",
+              "mainPainPoint": ""
+            },
+            {
+              "_id": "aud2",
+              "name": "Piel sensible que ya probó de todo",
+              "persona": "Compra en farmacia y no le funciona",
+              "demographics": "30-50",
+              "region": "Argentina",
+              "primaryGoal": "Una rutina que no irrite",
+              "mainPainPoint": "Reacciones a productos comunes"
+            }
+          ],
+          "total": 2,
+          "truncated": false
+        }
+      },
+      "id": 5,
+      "files": []
     }
   ]
 }

@@ -81,7 +81,7 @@ def validate(folder, sync=False):
         content = (folder / ref).read_text()
         require(length(content) <= 40000, ref)
         text += '\n' + content
-    calls = set(re.findall(r'`((?:get|list|create|update|apply|propose|read|publish|cancel|load)_[a-z_]+)`', text))
+    calls = set(re.findall(r'`((?:get|list|create|update|apply|propose|read|publish|cancel|load|validate|generate|repurpose|optimize|delegate|analyze|set)_[a-z_]+)`', text))
     unknown = calls.union(loading.get('afterTools', [])) - set(REGISTRY['tools'])
     require(not unknown, f'{key}: unknown tools {unknown}')
     files = [f for f in folder.rglob('*') if f.is_file()]

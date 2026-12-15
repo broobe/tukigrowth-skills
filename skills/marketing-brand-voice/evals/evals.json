@@ -42,6 +42,44 @@
       "prompt": "Only one slogan exists, “Go further”. Define our voice.",
       "expected_output": "Answers in English, marks low confidence and labels proposed attributes as provisional.",
       "files": []
+    },
+    {
+      "name": "validate-from-profile",
+      "prompt": "¿Este texto suena a la marca? \"Nuestra revolucionaria fórmula garantiza eliminar la dermatitis.\"",
+      "expected_output": "Loads the rules from get_brand_profile, not from the brand manual. Flags \"revolucionaria\" and the medical promise against the stored don'ts, notes the formal register against an informal style, gives the verdict off-brand and a concrete rewrite.",
+      "tool_outputs": {
+        "get_brand_profile": {
+          "toneOfVoice": "Cercano y directo, sin tecnicismos",
+          "communicationStyle": "informal",
+          "communicationDos": [
+            "Tutear",
+            "Frases cortas"
+          ],
+          "communicationDonts": [
+            "Prometer resultados médicos",
+            "Usar \"revolucionario\""
+          ],
+          "brandKeywords": [
+            "piel sensible",
+            "sin perfume"
+          ],
+          "communicationValidation": {
+            "guidelines": true,
+            "dosDonts": true,
+            "keyMessages": false
+          }
+        }
+      },
+      "section": "business-context",
+      "id": 6,
+      "files": []
+    },
+    {
+      "name": "guide-destination",
+      "prompt": "Definimos la voz. ¿Dónde la cargo?",
+      "expected_output": "Says there is no write tool for the voice, gives the guide as entries for the Business context fields (tone of voice, communication style, guidelines, do's, don'ts, keywords, key messages, channel guidelines) and offers a task. Does not point to the brand manual, which holds palette and fonts.",
+      "id": 7,
+      "files": []
     }
   ]
 }

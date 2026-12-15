@@ -28,6 +28,130 @@
       "prompt": "La tienda está desconectada. Explicame la caída de facturación.",
       "expected_output": "States the gap, suggests minimal comparison inputs and avoids treating missing values as zero.",
       "files": []
+    },
+    {
+      "id": 4,
+      "name": "maturity",
+      "prompt": "100 compradores, 60 con 90 días completos y 15 de esos repitieron. Tasa a 90 días.",
+      "expected_output": "Computes 15/60 = 25% and excludes immature buyers.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "churn",
+      "prompt": "100 clientes al inicio, 10 se fueron y entraron 20. ¿Churn de clientes?",
+      "expected_output": "Uses 10/100 = 10% and keeps additions separate.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "name": "ltv",
+      "prompt": "Solo tengo ingresos del primer mes. Calculá LTV de margen.",
+      "expected_output": "Explains missing costs and horizon. Avoids extrapolation as fact.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "name": "partial",
+      "prompt": "La primera página tiene 20 de 500 pedidos. Estimá recompra general.",
+      "expected_output": "Flags incomplete coverage and asks for complete eligible customer histories or aggregates.",
+      "files": []
+    },
+    {
+      "name": "returning-share",
+      "prompt": "¿Cómo viene la recompra de la tienda este mes?",
+      "expected_output": "Reads get_store_analytics_summary and answers with 110 returning customers out of 420 buyers in November (about 26%). Says a comparison needs the previous period read as well, and that no cohort repeat rate is available from the platform, without estimating one.",
+      "tool_outputs": {
+        "get_store_analytics_summary": {
+          "store": {
+            "currency": "ARS"
+          },
+          "dateRange": {
+            "startDate": "2026-11-01",
+            "endDate": "2026-11-30",
+            "inclusive": true,
+            "timezone": "America/Argentina/Buenos_Aires"
+          },
+          "totals": {
+            "revenue": 8400000,
+            "ordersCount": 420,
+            "avgOrderValue": 20000,
+            "itemsCount": 610,
+            "newCustomers": 310,
+            "returningCustomers": 110,
+            "refundedAmount": 120000
+          },
+          "truncated": false
+        }
+      },
+      "section": "ecommerce",
+      "id": 8,
+      "files": []
+    },
+    {
+      "name": "flat-revenue",
+      "prompt": "En octubre facturamos 8,4 M con 350 pedidos. Noviembre dio lo mismo, ¿está todo igual?",
+      "expected_output": "Reads get_store_analytics_summary for November. Shows revenue flat while orders went from 350 to 420 and average order value from 24,000 to 20,000, splits the change into a volume effect of +1,680,000 and a value effect of −1,680,000 labelled as its own calculation, and offers one check and one next step.",
+      "tool_outputs": {
+        "get_store_analytics_summary": {
+          "store": {
+            "currency": "ARS"
+          },
+          "dateRange": {
+            "startDate": "2026-11-01",
+            "endDate": "2026-11-30",
+            "inclusive": true,
+            "timezone": "America/Argentina/Buenos_Aires"
+          },
+          "totals": {
+            "revenue": 8400000,
+            "ordersCount": 420,
+            "avgOrderValue": 20000,
+            "itemsCount": 610,
+            "newCustomers": 310,
+            "returningCustomers": 110,
+            "refundedAmount": 120000
+          },
+          "truncated": false
+        }
+      },
+      "id": 9,
+      "files": []
+    },
+    {
+      "name": "findings-first",
+      "prompt": "El CPA de Google subió. ¿Qué pasó?",
+      "expected_output": "Reads get_ads_account_overview and list_ads_findings before building its own diagnosis, and reports the finding the platform already detected (budget-limited campaign with a sharp CPA change) with its evidence. Keeps cause as a hypothesis and suggests one drill-down.",
+      "tool_outputs": {
+        "get_ads_account_overview": {
+          "currencies": [
+            {
+              "currency": "USD",
+              "spend": 1800,
+              "budget": 2000,
+              "conversions": 60,
+              "costPerConversion": 30,
+              "changes": {
+                "costPerConversion": 42.9
+              }
+            }
+          ]
+        },
+        "list_ads_findings": {
+          "items": [
+            {
+              "kind": "performance",
+              "severity": "high",
+              "title": "Cambio brusco de CPA",
+              "campaign": "Search - Marca",
+              "evidence": "CPA de USD 21 a USD 30 en 7 días; limitada por presupuesto"
+            }
+          ]
+        }
+      },
+      "section": "ads",
+      "id": 10,
+      "files": []
     }
   ]
 }

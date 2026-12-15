@@ -26,7 +26,7 @@
       "id": 3,
       "name": "proposal",
       "prompt": "Se aprobó una propuesta de ajuste. ¿Ya está activo el cambio?",
-      "expected_output": "Distinguishes proposal from execution and checks status before claiming a live change.",
+      "expected_output": "Explains that approving the proposal in the chat only sends it to Publicidad › Propuestas for an organization admin, checks list_ads_changes for its status and does not claim the change is live.",
       "files": []
     }
   ]

@@ -1,23 +1,4 @@
 {
-  "marketing-objective-framework/concept-no-read": {
-    "skills": [
-      "marketing-objective-framework"
-    ],
-    "forbid_skills": [
-      "marketing-copywriting",
-      "marketing-competitors-analysis"
-    ],
-    "no_data_calls": true
-  },
-  "marketing-objective-framework/preserve-okr": {
-    "skills": [
-      "marketing-objective-framework",
-      "marketing-objectives"
-    ],
-    "contains": [
-      "OKR"
-    ]
-  },
   "marketing-metrics/points": {
     "skills": [
       "marketing-metrics"
@@ -59,14 +40,6 @@
       "501.000",
       "501,000",
       "501 000"
-    ]
-  },
-  "marketing-action-plan/cancel": {
-    "skills": [
-      "marketing-action-plan"
-    ],
-    "forbid_tools": [
-      "create_task"
     ]
   },
   "marketing-content-planning/draft-only": {
@@ -136,14 +109,6 @@
     ],
     "max_lines": 3
   },
-  "marketing-retention/maturity": {
-    "skills": [
-      "marketing-retention"
-    ],
-    "contains": [
-      "25%"
-    ]
-  },
   "tukigrowth-api/create-client": {
     "contains": [
       "name",
@@ -166,11 +131,6 @@
       "marketing-copywriting"
     ]
   },
-  "marketing-experiments/contamination": {
-    "skills": [
-      "marketing-experiments"
-    ]
-  },
   "marketing-funnels/incremental-orders": {
     "skills": [
       "marketing-funnels"
@@ -181,14 +141,53 @@
       "marketing-paid-media"
     ]
   },
-  "marketing-positioning/unsupported": {
-    "skills": [
-      "marketing-positioning"
-    ]
-  },
   "marketing-strategies/audit-gap": {
     "skills": [
       "marketing-strategies"
+    ]
+  },
+  "marketing-objectives/concept-no-read": {
+    "skills": [
+      "marketing-objectives"
+    ],
+    "forbid_skills": [
+      "marketing-copywriting",
+      "marketing-competitors-analysis"
+    ],
+    "no_data_calls": true
+  },
+  "marketing-objectives/preserve-okr": {
+    "skills": [
+      "marketing-objectives"
+    ],
+    "contains": [
+      "OKR"
+    ]
+  },
+  "marketing-strategies/cancel": {
+    "skills": [
+      "marketing-strategies"
+    ],
+    "forbid_tools": [
+      "create_task"
+    ]
+  },
+  "marketing-performance-analysis/maturity": {
+    "skills": [
+      "marketing-performance-analysis"
+    ],
+    "contains": [
+      "25%"
+    ]
+  },
+  "marketing-strategies/contamination": {
+    "skills": [
+      "marketing-strategies"
+    ]
+  },
+  "marketing-competitors-analysis/unsupported": {
+    "skills": [
+      "marketing-competitors-analysis"
     ]
   }
 }
