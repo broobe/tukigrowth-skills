@@ -42,6 +42,20 @@
       "prompt": "Perfecto, me gustan estos tres objetivos. Guardalos en la estrategia del cliente.",
       "expected_output": "Should not claim the objectives were saved. Since no write tool for objectives exists, should give the final objectives ready to copy into Strategy › Objectives or offer create_task, and should not invent a tool.",
       "files": []
+    },
+    {
+      "id": 6,
+      "name": "capacity-math",
+      "prompt": "8 notas de 100 visitas cada una, 3% convierte. ¿Qué tasa necesito para 30 leads?",
+      "expected_output": "Shows 800 visits, 24 current leads and 30/800 = 3.75%.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "name": "constraint",
+      "prompt": "Podemos atender 110 leads y quieren 150. ¿Qué meta proponés?",
+      "expected_output": "Flags the 40-lead gap and separates feasible capacity from a conditional stretch plan.",
+      "files": []
     }
   ]
 }

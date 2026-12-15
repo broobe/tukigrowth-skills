@@ -28,6 +28,20 @@
       "prompt": "Entrá a la web del cliente y decime si el copy de la home está bien.",
       "expected_output": "Does not pretend to open or read the website. Checks list_website_content for the home copy stored in TukiGrowth and validates it if present; otherwise asks the user to paste the home copy. Then runs VALIDATE mode on that text.",
       "files": []
+    },
+    {
+      "id": 4,
+      "name": "angle-test",
+      "prompt": "Dame tres variantes para testear el mismo anuncio de mochilas sin testimonios.",
+      "expected_output": "Uses distinct mechanisms with the same offer, audience and primary outcome. Invents no social proof.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "brief-cta",
+      "prompt": "Só duas palavras para o botão de inscrição em português.",
+      "expected_output": "Returns a two-word Portuguese CTA without an extended brief or explanation.",
+      "files": []
     }
   ]
 }

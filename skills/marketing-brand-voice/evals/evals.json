@@ -28,6 +28,20 @@
       "prompt": "Es una marca nueva de café de especialidad, todavía no publicó nada. Definamos la voz y guardala en el manual de marca.",
       "expected_output": "Runs BUILD mode with a conversational interview, pre-filled from get_brand_profile and the audiences, asking only for missing answers. Reads list_competitors before discussing differentiation. Sets the four dimensions as decisions with reasoning and produces the voice guide following the template, including copy samples. For saving, gives the guide ready to paste into the brand manual or offers create_task, and does not claim the manual was updated.",
       "files": []
+    },
+    {
+      "id": 4,
+      "name": "conflicting-tone",
+      "prompt": "El manual pide trato formal, pero los últimos posts dicen vos. ¿Cuál usamos?",
+      "expected_output": "Distinguishes observed and approved voice, cites conflict and follows the manual pending a decision.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "thin-evidence",
+      "prompt": "Only one slogan exists, “Go further”. Define our voice.",
+      "expected_output": "Answers in English, marks low confidence and labels proposed attributes as provisional.",
+      "files": []
     }
   ]
 }

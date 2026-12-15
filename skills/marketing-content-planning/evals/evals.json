@@ -1,0 +1,33 @@
+{
+  "skill_name": "marketing-content-planning",
+  "evals": [
+    {
+      "id": 0,
+      "name": "calendar",
+      "prompt": "Armá dos semanas de contenido con un diseñador 4 h por semana.",
+      "expected_output": "Respects production capacity, provides slots, angles, KPIs and approval time.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "reuse",
+      "prompt": "Transformá un webinar en un calendario para email y redes.",
+      "expected_output": "Maps distinct hooks, channels and CTAs to a common source.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "collision",
+      "prompt": "El jueves ya hay lanzamiento. ¿Cómo encajo la newsletter al mismo público?",
+      "expected_output": "Flags overlap and proposes sequencing or consolidation.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "draft-only",
+      "prompt": "Plan next week without creating any briefs.",
+      "expected_output": "Answers in English with a plan and no writes.",
+      "files": []
+    }
+  ]
+}

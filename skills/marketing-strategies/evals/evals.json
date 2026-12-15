@@ -21,6 +21,20 @@
       "prompt": "Queremos probar newsletters para reducir la tasa de recompra baja de una tienda de cosmética. ¿Cómo lo escribo como hipótesis y qué iniciativa armo?",
       "expected_output": "Writes at least one hypothesis in the 'Creemos que [acción] resultará en [resultado] porque [razón]' structure tied to repeat purchase. Proposes a time-boxed initiative (duration, success metric, rough budget or effort) and 3-5 concrete tactics that trace back to it. Explains how a failed result would tell them whether to change the execution or the belief.",
       "files": []
+    },
+    {
+      "id": 3,
+      "name": "tradeoff",
+      "prompt": "Solo hay una persona para adquisición y retención. Priorizá iniciativas.",
+      "expected_output": "Compares impact, evidence, capacity and dependencies. Names a deferred alternative and reversal condition.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "audit-gap",
+      "prompt": "Nuestro plan solo dice llegar a 100 ventas este año. Auditalo.",
+      "expected_output": "Distinguishes target from strategy and names missing segment, advantage and choices.",
+      "files": []
     }
   ]
 }

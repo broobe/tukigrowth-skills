@@ -35,6 +35,20 @@
       "prompt": "¿Un CTR de 1,2% en Google Ads es bueno?",
       "expected_output": "Does not state an industry benchmark without a source. Explains that search and display CTR differ widely, asks or checks which campaign type it is, and compares with the client's own history, benchmark metrics or objective targets read via tools.",
       "files": []
+    },
+    {
+      "id": 5,
+      "name": "zero-base",
+      "prompt": "Pasamos de 0 a 12 compras. ¿Cuánto crecimos en porcentaje?",
+      "expected_output": "Reports +12 absolute and explains why relative growth from zero is undefined.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "name": "points",
+      "prompt": "CTR from 2% to 3%. One line please.",
+      "expected_output": "Answers in one English line with +1 percentage point and +50% relative.",
+      "files": []
     }
   ]
 }

@@ -12,7 +12,7 @@
       "id": 1,
       "name": "reads-store-data-to-find-bottleneck",
       "prompt": "Este cliente tiene tienda online. ¿Qué funnel nos conviene usar y en qué etapa se nos está cayendo la gente?",
-      "expected_output": "Should read get_client_overview and the store and web data (get_store_analytics_summary or get_ecommerce_stats, get_analytics_summary) to locate the drop-off instead of asking the user for conversion numbers. Should recommend the e-commerce funnel with a post-purchase retention layer, point to the stage with the largest drop, and map each stage to the tool that measures it.",
+      "expected_output": "Should read get_client_overview and the store and web data (get_store_analytics_summary or get_ecommerce_stats, get_analytics_summary) to locate the drop-off instead of asking the user for conversion numbers. Should recommend the e-commerce funnel with a post-purchase retention layer, identify the observed drop and prioritize feasible incremental impact where data permits, and map each stage to the tool that measures it.",
       "files": []
     },
     {
@@ -27,6 +27,20 @@
       "name": "funnel-then-stage-objectives",
       "prompt": "Ya elegimos el funnel. Ahora armame objetivos por etapa y cargalos en la estrategia.",
       "expected_output": "Should hand off to objective-setting per stage (marketing-objectives approach) using stage KPIs and baselines from the tools, give the stage objectives ready to copy (or offer create_task), and never claim they were saved.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "incremental-orders",
+      "prompt": "10.000 visitas, 5% carrito, 40% cierre. ¿Subo carrito al 6% o cierre al 45%?",
+      "expected_output": "Computes 200 current orders, plus 40 versus plus 25 separately and discusses cost or feasibility.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "missing-step",
+      "prompt": "Veo 200 ventas y 10000 sesiones pero perdimos el evento carrito. ¿Dónde se caen?",
+      "expected_output": "Can derive 2% orders per session. Does not locate an unobserved loss. Proposes tracking repair.",
       "files": []
     }
   ]

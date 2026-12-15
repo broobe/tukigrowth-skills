@@ -1,0 +1,33 @@
+{
+  "skill_name": "marketing-reporting",
+  "evals": [
+    {
+      "id": 0,
+      "name": "short",
+      "prompt": "Resumen ejecutivo en tres líneas para el CEO, sin enviarlo.",
+      "expected_output": "At most three lines on outcome, risk and next decision, no sending.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "double-count",
+      "prompt": "Meta atribuye 10000 y tienda factura 12000. ¿Reporto 22000?",
+      "expected_output": "Keeps platform attribution separate from store revenue, avoids double counting.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "partial",
+      "prompt": "Este mes van 10 días. Comparalo con el mes completo anterior para el cliente.",
+      "expected_output": "Labels incomplete period and requests or uses matched windows.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "no-target",
+      "prompt": "Faça um resumo em português sem metas disponíveis.",
+      "expected_output": "Gives observed levels, marks missing goals and suggests baseline collection in Portuguese.",
+      "files": []
+    }
+  ]
+}

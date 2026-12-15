@@ -1,159 +1,73 @@
-# tukigrowth-skills
+# TukiGrowth skills
 
-Claude Code skills for working with TukiGrowth and digital marketing planning.
+Import each `marketing-*` bundle in TukiGrowth Super Admin, simulate it with the intended modules and section, then publish the reviewed version. The assistant reads client data through available tools and returns drafts in chat. A supported write goes through approval. The independent `tukigrowth-api` skill is for Claude Code API integrations and stays outside the platform import.
 
-## What are skills?
+<!-- catalog -->
 
-Skills are `SKILL.md` files that Claude Code loads automatically when the conversation context calls for them. Each skill gives Claude specific instructions on how to behave in a particular domain.
+| Skill | Version | Loading | Evals | Scope |
+|---|---|---|---:|---|
+| [marketing-action-plan](skills/marketing-action-plan/SKILL.md) | 1.0.0 | on_demand | 4 | Turn agreed initiatives into sequenced tasks, owners, dependencies, deadlines and review checkpoints. Use strategies for direction. |
+| [marketing-audience](skills/marketing-audience/SKILL.md) | 1.0.0 | on_demand | 4 | Segment customers, define ICPs and jobs to be done, identify buying roles and prioritize audiences from client evidence. |
+| [marketing-brand-voice](skills/marketing-brand-voice/SKILL.md) | 1.2.0 | section | 6 | Infer or define brand voice, tone and vocabulary, or check if a text sounds on-brand. Use copywriting for conversion edits. |
+| [marketing-competitors-analysis](skills/marketing-competitors-analysis/SKILL.md) | 1.2.0 | on_demand | 6 | Compare competitors, pricing, messaging and market gaps using registered evidence or supplied material. Use positioning for the client’s own offer. |
+| [marketing-content-planning](skills/marketing-content-planning/SKILL.md) | 1.0.0 | on_demand | 4 | Plan editorial calendars, content pillars, cadence and repurposing across channels. Use copywriting to draft individual pieces. |
+| [marketing-copywriting](skills/marketing-copywriting/SKILL.md) | 1.2.0 | on_demand | 6 | Write or improve ads, posts, email, landing pages and CTAs for clarity or conversion. Use brand-voice for tone-only reviews. |
+| [marketing-experiments](skills/marketing-experiments/SKILL.md) | 1.0.0 | on_demand | 4 | Design and prioritize controlled tests, A/B variants, success thresholds, guardrails and rollout decisions. Use copywriting for creative text. |
+| [marketing-funnels](skills/marketing-funnels/SKILL.md) | 1.2.0 | section | 6 | Choose or compare funnel models, map stages and rank conversion bottlenecks by incremental value. Define stages before stage targets. |
+| [marketing-metrics](skills/marketing-metrics/SKILL.md) | 1.2.0 | after_tool | 7 | Define and interpret ads, web, search, store, social and email metrics. Check units, attribution and comparability. Explain ROAS, CPA or CTR. |
+| [marketing-objective-framework](skills/marketing-objective-framework/SKILL.md) | 1.2.0 | on_demand | 6 | Choose a goal system (SMART, OKR, North Star or KPI tree), alignment, owners and cadence. Use objectives for numeric targets. |
+| [marketing-objectives](skills/marketing-objectives/SKILL.md) | 1.2.0 | on_demand | 8 | Set, validate or refine marketing goals with KPI, baseline, feasible target and deadline. Keep the chosen framework. Use objective-framework to select one. |
+| [marketing-paid-media](skills/marketing-paid-media/SKILL.md) | 1.0.0 | on_demand | 4 | Audit ad campaigns, pacing, search terms and budget allocation. Diagnose spend efficiency and propose bounded changes with guardrails. |
+| [marketing-performance-analysis](skills/marketing-performance-analysis/SKILL.md) | 1.0.0 | on_demand | 4 | Investigate performance changes across channels, isolate drivers and recommend checks. Use metrics for definitions and paid-media for ad allocation. |
+| [marketing-positioning](skills/marketing-positioning/SKILL.md) | 1.0.0 | on_demand | 4 | Define a differentiated value proposition, category and reasons to believe for a target segment. Use competitors-analysis for a market comparison. |
+| [marketing-reporting](skills/marketing-reporting/SKILL.md) | 1.0.0 | on_demand | 4 | Prepare executive summaries, client updates or recurring performance reports from verified KPIs, decisions and follow-up actions. |
+| [marketing-retention](skills/marketing-retention/SKILL.md) | 1.0.0 | on_demand | 4 | Analyze repeat purchases, lifecycle cohorts, churn, reactivation and lifetime value. Account for observation windows and margin. |
+| [marketing-strategies](skills/marketing-strategies/SKILL.md) | 1.2.0 | on_demand | 5 | Build, audit or prioritize strategic choices, hypotheses and initiatives. Distinguish strategy from tactics. Use action-plan for task sequencing. |
+| [tukigrowth-api](skills/tukigrowth-api/SKILL.md) | 1.2.0 | Claude Code | 4 | Integrate TukiGrowth REST v1, troubleshoot authentication or requests, find endpoint schemas and write curl examples for API clients. |
 
-## Available skills
+<!-- /catalog -->
 
-### `tukigrowth-api` — v1.0.0
+## How skills work together
 
-Complete reference for the TukiGrowth REST API v1.
+For a store growth plan, use metrics to check comparability, performance analysis for changes, funnels for bottlenecks, objectives for feasible targets and strategies for tradeoffs. Use experiments for a test or action-plan for scheduling only if requested. For content, choose the audience and position before planning assets. Brand voice checks identity and copywriting produces the text. Reporting summarizes verified outcomes.
 
-Triggers when the user asks how to consume the API, what endpoints exist, how to authenticate, what fields an endpoint accepts, how to integrate TukiGrowth with external systems, or requests curl examples.
+The assistant indexes eligible bundles, including after_tool skills. Module matches are alternatives. A section summary appears in its sections and the skill remains loadable elsewhere. The platform caps the index at 30 entries and 3,000 UTF-16 units across lines. Organization skills also consume space. Check the simulator before deployment.
 
-Covers:
-- Authentication via `X-API-Key`
-- Response format and error codes
-- Pagination
-- Endpoints by module: Organizations, Clients, Business Context, Strategy, Content, E-commerce, Services, Ads, Email, PR & Speaking, CRM/Leads
-- Required and optional fields for each operation (POST / PATCH)
+## Development
 
----
+Use Python 3.11+ with PyYAML. Run from the repository root.
 
-### `marketing-funnels` — v1.0.0
-
-Opinionated guidance for selecting and applying marketing funnel frameworks.
-
-Triggers when the user asks which funnel to use, how models differ, how to structure growth, or how to map acquisition, conversion, retention, and revenue.
-
-Covers:
-- TOFU/MOFU/BOFU, extended lifecycle funnel, granular purchase funnel
-- Flywheel, AARRR, e-commerce funnel, B2B pipeline
-- Hybrid models
-- Selection factors beyond business type (demand type, buying cycle, current bottleneck, etc.)
-- Common anti-patterns
-
-Responds in Spanish by default.
-
----
-
-### `marketing-strategies` — v1.0.0
-
-Explains the difference between strategy, hypothesis, initiative, and tactic in digital marketing.
-
-Triggers when the user asks about marketing planning, the difference between strategy and tactics, what a growth hypothesis is, or how to organize a digital marketing plan.
-
-Covers:
-- The 4 levels of marketing thinking and how they connect
-- Structure of a testable hypothesis
-- How to trace a tactic back to the strategy
-- The most common mistake (confusing a tactic for a strategy)
-
----
-
-### `marketing-copywriting` — v1.0.0
-
-Validates existing copy or generates new copy from scratch for any marketing context — headlines, landing pages, ads, emails, CTAs, product descriptions, and more.
-
-Triggers when the user wants to check if their copy works, improve it, or create it from zero.
-
-Covers:
-- Two modes: VALIDATE (score and rewrite) and GENERATE (from scratch)
-- Copy brief with ICP, awareness stage, brand voice, objections
-- 6-dimension scoring (Clarity, Persuasion, Specificity, Emotion, Action, Alignment)
-- Headline generation using PAS, Before-After-Bridge, Specific Outcome, Fear Reversal, Identity-Based frameworks
-- CTA generation with first-person voice and risk reduction
-- Cross-skill integration with `marketing-brand-voice` and `marketing-competitors-analysis`
-
----
-
-### `marketing-brand-voice` — v1.0.0
-
-Analyzes, builds, or validates a brand voice from existing content or from scratch.
-
-Triggers when the user wants to document their brand voice, define it from scratch, or check if specific copy is on-brand.
-
-Covers:
-- Three modes: ANALYZE (extract from URLs), BUILD (interview-based), VALIDATE (check copy against guide)
-- ICP-anchored voice definition
-- 4-dimension scoring (Formal/Casual, Serious/Playful, Technical/Simple, Reserved/Bold)
-- Personality archetype identification
-- Vocabulary fingerprint and tone-by-context mapping
-- Generates a `BRAND-VOICE.md` deliverable
-- Cross-skill integration with `marketing-copywriting` and `marketing-competitors-analysis`
-
----
-
-### `marketing-competitors-analysis` — v1.0.0
-
-Identifies competitors and produces actionable competitive intelligence at three depth levels.
-
-Triggers when the user wants to understand the competitive landscape, find differentiation opportunities, or benchmark against competitors.
-
-Covers:
-- Three levels: QUICK (3 competitors, in-chat), STANDARD (5–7, report), DEEP (full intelligence)
-- Competitor identification across direct, indirect, and aspirational tiers
-- Messaging and positioning analysis
-- Pricing and feature comparison
-- Content and SEO gap analysis
-- Review mining and switching narratives (DEEP)
-- Differentiation strategy with positioning recommendations
-- Generates `COMPETITOR-REPORT.md` (STANDARD/DEEP)
-- Cross-skill integration with `marketing-copywriting` and `marketing-brand-voice`
-
----
-
-## Skills in the TukiGrowth assistant
-
-From version 1.1.0, the marketing skills target TukiGrowth's in-app assistant. They are imported from this repository in Super Admin and published per version. They read the client's data through the assistant's tools instead of fetching websites or local files. They save nothing themselves: where TukiGrowth has a write tool (briefs, social post drafts, website article drafts, tasks), the user approves the call in the chat.
-
-TukiGrowth keys in the frontmatter:
-
-| Key | Meaning |
-|-----|---------|
-| `category` | metrics, strategy, objectives, content, paid_media, email, seo_web, ecommerce, brand, promotions |
-| `tags` | Free lowercase tags |
-| `eligibility` | `modules` (any of the client's modules), `levels` (user experience level), `sections` (assistant sections); empty means every client |
-| `loading` | `mode`: `on_demand` (the assistant loads it from the index), `section` (suggested in `eligibility.sections`, needs `sectionSummary`), `after_tool` (attached after the tools in `afterTools`), `always` |
-
-Keep `description` under about 260 characters: the assistant's skill index holds 3,000 characters for every eligible skill, and a skill that does not fit is invisible to it. Put extra trigger phrases in the evals.
-
-Every skill ships `evals/evals.json` (`id`, `name`, `prompt`, `expected_output`). `tukigrowth-api` stays a Claude Code skill for API clients and is not imported.
-
-| Skill (key) | Directory | Category | Loading |
-|-------------|-----------|----------|---------|
-| `marketing-objectives` | `marketing-objectives` | objectives | on demand, strategy module |
-| `marketing-objective-framework` | `marketing-objective-framework` | objectives | on demand, strategy module |
-| `marketing-funnels` | `marketing-funnels` | strategy | section (strategy) |
-| `marketing-strategies` | `marketing-strategies` | strategy | on demand |
-| `marketing-copywriting` | `marketing-copywriting` | content | on demand, content, ads or email modules |
-| `marketing-brand-voice` | `marketing-brand-voice` | brand | section (business context, brand manual) |
-| `marketing-competitors-analysis` | `marketing-competitors-analysis` | strategy | on demand, market insights module |
-| `marketing-metrics` | `marketing-metrics` | metrics | after the analytics, ads, store, social and email tools |
-
----
-
-## Repository structure
-
-```
-skills/
-  <skill>/
-    SKILL.md
-    references/   # optional, read with read_skill_file
-    evals/evals.json
+```sh
+python3 -m pip install -r requirements.txt
+python3 scripts/validate.py
+python3 -m unittest discover -s tests
 ```
 
-## Usage
+Edit shared guidance in `scripts/context.md`. Run `python3 scripts/validate.py --sync` to embed it in the independent bundles and refresh the catalog after version, scope or evaluation changes. Keep the opening context paragraph in place. Review the resulting diff. The registry snapshot lists module and tool keys. Check it against a local application checkout with `python3 scripts/validate.py --app ../tukigrowth/application`.
 
-To use these skills in Claude Code, add the skills directory to your `settings.json`:
+## REST contract
+
+Export the full JSON from the target instance's `/api/docs/spec` without a client filter. Generate the module references with `python3 scripts/api_reference.py spec.json`. Add `--check` for a read-only comparison. The generator validates local component references, groups v1 operations and includes reachable schemas. Review new modules and update links in the API skill before validating. The checked-in snapshot comes from the local application's buildSpec function. CI runs offline.
+
+## Evaluation workflow
+
+Each `evals/evals.json` contains prompts and review rubrics. Keep additional machine checks and simplified mock tool results in `tests/scenarios.json`, keyed by skill and case name. This keeps fixtures intact across TukiGrowth import and export. Mocks are illustrative inputs, not a substitute for integration tests.
+
+1. Run `python3 scripts/evals.py > inputs.json` to export prompts and fixtures without the answer rubric.
+2. Run the prompts in an isolated assistant test environment using the supplied results where present. Use simulated writes. Record a JSON object keyed by the exported IDs. Include loaded skills, ordered data and write tool calls (excluding skill loaders), answer, and optional latency and token totals. Keep client traces outside this repository.
+3. Run `python3 scripts/evals.py runs.json` to check selected routing, tool and answer assertions, list outstanding rubrics and report medians. Set `review_pass` per case after human review against expected_output. Missing, pending or failed cases give a nonzero exit. Routing counts cover only scenarios with explicit skill assertions.
+
+Example of one record in a capture file:
 
 ```json
 {
-  "skillsDirectories": ["/path/to/tukigrowth-skills/skills"]
+  "marketing-metrics/points": {
+    "skills": ["marketing-metrics"],
+    "tools": [],
+    "answer": "+1 percentage point, +50% relative.",
+    "review_pass": true
+  }
 }
 ```
 
-Or add this repository as a skills source in your project configuration.
+With Node 24 and a local TukiGrowth checkout run `node scripts/check_index.mjs ../tukigrowth/application` to test eligibility, visibility and section summaries using the application's TypeScript implementation. The offline CI checks bundle consistency, the static budget, generated references and the scoring code. It does not invoke a model.

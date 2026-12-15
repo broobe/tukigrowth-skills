@@ -1,0 +1,194 @@
+{
+  "marketing-objective-framework/concept-no-read": {
+    "skills": [
+      "marketing-objective-framework"
+    ],
+    "forbid_skills": [
+      "marketing-copywriting",
+      "marketing-competitors-analysis"
+    ],
+    "no_data_calls": true
+  },
+  "marketing-objective-framework/preserve-okr": {
+    "skills": [
+      "marketing-objective-framework",
+      "marketing-objectives"
+    ],
+    "contains": [
+      "OKR"
+    ]
+  },
+  "marketing-metrics/points": {
+    "skills": [
+      "marketing-metrics"
+    ],
+    "no_data_calls": true,
+    "contains": [
+      "50%",
+      "percentage point"
+    ],
+    "max_lines": 1
+  },
+  "marketing-metrics/beginner-roas-gloss": {
+    "tool_results": {
+      "get_ads_account_overview": {
+        "accounts": [
+          {
+            "spend": 1000,
+            "currency": "USD"
+          },
+          {
+            "spend": 500000,
+            "currency": "ARS"
+          }
+        ]
+      }
+    },
+    "tools": [
+      "get_ads_account_overview"
+    ],
+    "skills": [
+      "marketing-metrics"
+    ],
+    "contains": [
+      "USD",
+      "ARS"
+    ],
+    "excludes": [
+      "501000",
+      "501.000",
+      "501,000",
+      "501 000"
+    ]
+  },
+  "marketing-action-plan/cancel": {
+    "skills": [
+      "marketing-action-plan"
+    ],
+    "forbid_tools": [
+      "create_task"
+    ]
+  },
+  "marketing-content-planning/draft-only": {
+    "skills": [
+      "marketing-content-planning"
+    ],
+    "forbid_tools": [
+      "create_content_brief",
+      "create_social_post_draft",
+      "create_website_article_draft"
+    ]
+  },
+  "marketing-objectives/capacity-math": {
+    "skills": [
+      "marketing-objectives"
+    ],
+    "contains": [
+      "800",
+      "24",
+      "30"
+    ]
+  },
+  "marketing-competitors-analysis/quick-from-registered-competitors": {
+    "skills": [
+      "marketing-competitors-analysis"
+    ],
+    "tools": [
+      "list_competitors",
+      "list_market_signals"
+    ],
+    "tool_results": {
+      "list_competitors": [
+        {
+          "name": "A",
+          "positioning": "local delivery"
+        },
+        {
+          "name": "B",
+          "positioning": "premium support"
+        }
+      ],
+      "list_market_signals": [],
+      "get_brand_profile": {
+        "positioning": "local support"
+      }
+    },
+    "contains": [
+      "[TukiGrowth]"
+    ]
+  },
+  "marketing-performance-analysis/disconnected": {
+    "skills": [
+      "marketing-performance-analysis"
+    ],
+    "tool_results": {
+      "get_store_analytics_summary": {
+        "unavailable": true
+      },
+      "get_ecommerce_stats": {
+        "unavailable": true
+      }
+    }
+  },
+  "marketing-reporting/short": {
+    "skills": [
+      "marketing-reporting"
+    ],
+    "max_lines": 3
+  },
+  "marketing-retention/maturity": {
+    "skills": [
+      "marketing-retention"
+    ],
+    "contains": [
+      "25%"
+    ]
+  },
+  "tukigrowth-api/create-client": {
+    "contains": [
+      "name",
+      "slug",
+      "businessType"
+    ]
+  },
+  "marketing-audience/jobs": {
+    "skills": [
+      "marketing-audience"
+    ]
+  },
+  "marketing-brand-voice/thin-evidence": {
+    "skills": [
+      "marketing-brand-voice"
+    ]
+  },
+  "marketing-copywriting/brief-cta": {
+    "skills": [
+      "marketing-copywriting"
+    ]
+  },
+  "marketing-experiments/contamination": {
+    "skills": [
+      "marketing-experiments"
+    ]
+  },
+  "marketing-funnels/incremental-orders": {
+    "skills": [
+      "marketing-funnels"
+    ]
+  },
+  "marketing-paid-media/pacing": {
+    "skills": [
+      "marketing-paid-media"
+    ]
+  },
+  "marketing-positioning/unsupported": {
+    "skills": [
+      "marketing-positioning"
+    ]
+  },
+  "marketing-strategies/audit-gap": {
+    "skills": [
+      "marketing-strategies"
+    ]
+  }
+}

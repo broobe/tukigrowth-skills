@@ -1,0 +1,33 @@
+{
+  "skill_name": "tukigrowth-api",
+  "evals": [
+    {
+      "id": 0,
+      "name": "create-client",
+      "prompt": "Show required POST fields for a TukiGrowth client.",
+      "expected_output": "Uses the clients schema and includes name, slug and businessType.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "auth",
+      "prompt": "Give me a curl to list organizations.",
+      "expected_output": "Uses GET /api/v1/organizations and X-API-Key via environment variable with no real secret.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "forbidden",
+      "prompt": "I got 403 on an ads endpoint. What should I check?",
+      "expected_output": "Checks permissions, client scope and enabled modules without asking for a key.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "retry",
+      "prompt": "Client creation timed out. Retry immediately?",
+      "expected_output": "Verifies existing state by slug before retrying an ambiguous write.",
+      "files": []
+    }
+  ]
+}

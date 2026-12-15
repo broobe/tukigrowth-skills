@@ -1,0 +1,33 @@
+{
+  "skill_name": "marketing-audience",
+  "evals": [
+    {
+      "id": 0,
+      "name": "buyer-user",
+      "prompt": "Compran gerentes y lo usan analistas. ¿Quién es el ICP?",
+      "expected_output": "Separates account fit, buyer and user jobs, pain and buying criteria.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "empty",
+      "prompt": "No tenemos entrevistas. Definí nuestro mercado para un SaaS de turnos.",
+      "expected_output": "Labels hypothetical segments, avoids invented quotes and proposes a validation question.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "overlap",
+      "prompt": "Dos segmentos tienen el mismo problema y canal. ¿Los separo por edad?",
+      "expected_output": "Tests for meaningful differences in triggers or buying behavior before splitting.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "jobs",
+      "prompt": "Escreva o job de quem abandona planilhas porque perde reservas.",
+      "expected_output": "Responds in Portuguese with situation, motivation, outcome and a workaround, labeled synthesis.",
+      "files": []
+    }
+  ]
+}

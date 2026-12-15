@@ -28,6 +28,20 @@
       "prompt": "El cliente es un SaaS B2B con equipos de marketing, ventas y producto. Armame el sistema de objetivos para el próximo trimestre, con responsables y cadencia de revisión.",
       "expected_output": "Should recommend a stack such as North Star Metric plus OKR, with SMART for channel goals; give an objective hierarchy, core metrics (activation, retention, pipeline sourced), owners per team and a review cadence; and offer to create the resulting objectives through the approval flow without claiming they were saved.",
       "files": []
+    },
+    {
+      "id": 4,
+      "name": "concept-no-read",
+      "prompt": "Sin mirar ningún cliente, ¿qué diferencia hay entre SMART y OKR?",
+      "expected_output": "Explains goal quality versus alignment without requesting client data.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "preserve-okr",
+      "prompt": "Ya elegimos OKR. Definí cadencia y metas para retención.",
+      "expected_output": "Preserves OKR, gives cadence and uses objectives for measurable results without reopening selection.",
+      "files": []
     }
   ]
 }

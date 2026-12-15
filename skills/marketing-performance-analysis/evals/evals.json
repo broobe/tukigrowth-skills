@@ -1,0 +1,33 @@
+{
+  "skill_name": "marketing-performance-analysis",
+  "evals": [
+    {
+      "id": 0,
+      "name": "decompose",
+      "prompt": "Antes 100 pedidos a $20, ahora 80 a $25. ¿Por qué facturamos igual?",
+      "expected_output": "Shows revenue 2000 both times, volume −400 and value +400. Separates accounting from cause.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "tracking",
+      "prompt": "Analytics cayó 50% tras cambiar el tag y pedidos siguen estables. ¿Cortamos pauta?",
+      "expected_output": "Checks event integrity and corroborating sources before changing spend.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "mix",
+      "prompt": "CVR mejoró en cada canal pero cayó en total. Explain in English.",
+      "expected_output": "Explains weighted mix and asks for channel denominators or checks breakdowns.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "disconnected",
+      "prompt": "La tienda está desconectada. Explicame la caída de facturación.",
+      "expected_output": "States the gap, suggests minimal comparison inputs and avoids treating missing values as zero.",
+      "files": []
+    }
+  ]
+}

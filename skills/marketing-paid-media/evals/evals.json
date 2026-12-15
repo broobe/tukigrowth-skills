@@ -1,0 +1,33 @@
+{
+  "skill_name": "marketing-paid-media",
+  "evals": [
+    {
+      "id": 0,
+      "name": "currency",
+      "prompt": "Repartí 200 USD y 100000 ARS entre campañas.",
+      "expected_output": "Keeps separate budgets per currency and reconciles deltas independently.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "lag",
+      "prompt": "Ayer bajó el ROAS de Meta. ¿Apago todo?",
+      "expected_output": "Checks attribution lag, delivery and mature periods before drastic changes.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "pacing",
+      "prompt": "Gasté 80% del presupuesto al día 10 de 30. ¿Qué hago?",
+      "expected_output": "Checks planned curve and remaining daily budget, proposes constraints and review.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "proposal",
+      "prompt": "Se aprobó una propuesta de ajuste. ¿Ya está activo el cambio?",
+      "expected_output": "Distinguishes proposal from execution and checks status before claiming a live change.",
+      "files": []
+    }
+  ]
+}
