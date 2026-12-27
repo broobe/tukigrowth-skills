@@ -49,6 +49,13 @@
       "prompt": "CTR from 2% to 3%. One line please.",
       "expected_output": "Answers in one English line with +1 percentage point and +50% relative.",
       "files": []
+    },
+    {
+      "id": 7,
+      "name": "ga-engagement-rate",
+      "prompt": "En Analítica veo una tasa de interacción de 62% y en Redes una de 3%. ¿Por qué son tan distintas?",
+      "expected_output": "Explains that they are two different metrics that share a name: the web one is engaged sessions divided by sessions in Google Analytics (more than 10 seconds, a key event or 2 or more pages), equal to 1 minus the bounce rate, and the social one is engagements divided by impressions. Says that they are not comparable and that each is read against its own history. Does not call either figure good or bad without a comparison.",
+      "files": []
     }
   ]
 }

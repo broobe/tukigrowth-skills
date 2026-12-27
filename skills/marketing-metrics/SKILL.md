@@ -1,6 +1,6 @@
 ---
 name: marketing-metrics
-version: 1.2.1
+version: 1.3.0
 description: >-
   Define and interpret ads, web, search, store, social and email metrics. Check units, attribution and comparability. Explain ROAS, CPA or CTR.
 category: metrics
@@ -100,6 +100,12 @@ tracking). Find which link moved before recommending.
   could identify (devices and consent blur it).
 - **Conversions / key events**: actions marked as conversions in GA. **Conversion
   rate**: conversions ÷ sessions, unless the tool says otherwise.
+- **Engagement rate** ("tasa de interacción"): engaged sessions ÷ sessions. A
+  session is engaged when it lasts more than 10 seconds, has a key event or has
+  2 or more page views. **Bounce rate** is the rest: 1 − engagement rate. The
+  tool returns `bounceRate` and the Analytics screen shows the engagement rate:
+  derive one from the other and say so. It is not the social engagement rate
+  below: name the source whenever both are in play.
 - **Source / medium**: where sessions came from. "(direct) / (none)" often hides
   untagged links and apps, not only typed URLs.
 - Quote `changes` as returned; GA's own report computes them.
@@ -127,7 +133,7 @@ tracking). Find which link moved before recommending.
   (unique per post as the platform reports it).
 - **Engagements**: reactions, comments, shares, saves and clicks as each
   platform reports them.
-- **Engagement rate** in TukiGrowth: engagements ÷ impressions. Other tools
+- **Engagement rate** of a post in TukiGrowth: engagements ÷ impressions. Other tools
   divide by reach or followers, so their rates are not comparable.
 - The report covers posts published in the range with their latest cumulative
   snapshot: a recent post has not finished accumulating.
